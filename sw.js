@@ -1,4 +1,4 @@
-const CACHE_NAME = 'new-way-v9';
+const CACHE_NAME = 'new-way-v10';
 const STATIC_ASSETS = [
   './',
   './index.html',
