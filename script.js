@@ -294,13 +294,8 @@ function setupModalEvents() {
   const fileInput = document.getElementById('infographic-file-input');
   const btnAiGenerate = document.getElementById('btn-ai-generate');
 
-  // إغلاق النافذة
+  // إغلاق النافذة فقط وحصرياً عند الضغط على زر العودة
   if (closeBtn) closeBtn.addEventListener('click', closeLessonModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeLessonModal();
-    });
-  }
 
   // 1. نسخ برومبت ChatGPT المتخصص
   if (btnCopyPrompt) {
@@ -354,10 +349,6 @@ function setupModalEvents() {
 
   // إعدادات الـ API
   setupApiSettingsEvents();
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLessonModal();
-  });
 }
 
 // دالة صياغة برومبت ChatGPT الدقيق المخصص لكل درس
