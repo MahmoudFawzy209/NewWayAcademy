@@ -213,6 +213,11 @@ async function openLessonModal(id) {
   if (!lesson) return;
   currentLesson = lesson;
 
+  // تحديث شريط العنوان برابط الدرس
+  try {
+    history.replaceState(null, '', '?lesson=' + id);
+  } catch (e) {}
+
   const modal = document.getElementById('lesson-modal');
   const iframe = document.getElementById('modal-iframe');
   const title = document.getElementById('modal-title');
@@ -243,6 +248,21 @@ async function openLessonModal(id) {
 
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
+}
+
+// إغلاق النافذة وتنظيف الرابط
+function closeLessonModal() {
+  const modal = document.getElementById('lesson-modal');
+  const iframe = document.getElementById('modal-iframe');
+  if (modal) modal.classList.remove('show');
+  if (iframe) iframe.src = '';
+  document.body.style.overflow = 'auto';
+  currentLesson = null;
+
+  // تنظيف الرابط والعودة للصفحة الرئيسية
+  try {
+    history.replaceState(null, '', window.location.pathname);
+  } catch (e) {}
 }
 
 // إعداد أحداث النافذة وأزرار الذكاء الاصطناعي
