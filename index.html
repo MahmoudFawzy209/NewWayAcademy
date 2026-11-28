@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>عادل طاهر - New Way Academy | تعلم اللغة الإنجليزية بطريقة مبسطة</title>
+  
+  <!-- وسوم تطبيق الويب PWA وأيقونات الشاشة -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="New Way">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <!-- الخطوط والأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow-layer"></div>
+
+  <!-- الشريط العلوي -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-wrapper">
+        <img src="assets/adel_avatar.png" alt="أستاذ عادل طاهر" class="brand-avatar">
+        <div class="brand-texts">
+          <h1>عادل طاهر <i class="fa-solid fa-circle-check" style="color: #38bdf8; font-size: 0.95rem;"></i></h1>
+          <p>New Way Academy</p>
+        </div>
+      </a>
+
+      <!-- روابط السوشيال ميديا الخاصة بالقناة -->
+      <div class="header-socials">
+        <a href="https://www.youtube.com/@-newwayacademy4621" target="_blank" rel="noopener" class="social-link yt" title="قناة يوتيوب">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://web.facebook.com/profile.php?id=100074657807747" target="_blank" rel="noopener" class="social-link fb" title="صفحة فيسبوك">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.tiktok.com/@adelenglish637?_t=8krKn4x6akH&_r=1" target="_blank" rel="noopener" class="social-link tk" title="تيك توك">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم الواجهة الترحيبية -->
+    <section class="hero-section">
+      <div class="hero-avatar-wrapper">
+        <img src="assets/adel_avatar.png" alt="المستر عادل طاهر" class="hero-avatar">
+        <span class="hero-badge-tag">مدرب لغة إنجليزية</span>
+      </div>
+      <h2 class="hero-title">تعلم الإنجليزية بطريقة مبسطة مع <span>New Way Academy</span></h2>
+      <p class="hero-desc">
+        رحلتك لإتقان اللغة الإنجليزية بثقة، من خلال قواعد واضحة، محادثات واقعية، وشرح مبسط لتفهم وتتحدث بطلاقة!
+      </p>
+
+      <!-- شارات إحصائيات القناة -->
+      <div class="hero-stats">
+        <div class="stat-item"><i class="fa-solid fa-video"></i> <span>+300 فيديو تعليمي</span></div>
+        <div class="stat-item"><i class="fa-solid fa-eye"></i> <span>+140 ألف مشاهدة</span></div>
+        <div class="stat-item"><i class="fa-solid fa-users"></i> <span>+6 آلاف متابع</span></div>
+      </div>
+    </section>
+
+    <!-- شريط البحث والفلاتر -->
+    <section class="filter-search-section">
+      <div class="search-box-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس، قاعدة، أو كلمة إنجليزية...">
+      </div>
+
+      <div class="filters-bar">
+        <button type="button" class="filter-btn active" data-category="all">الكل (All)</button>
+        <button type="button" class="filter-btn" data-category="grammar">قواعد مبسطة (Grammar)</button>
+        <button type="button" class="filter-btn" data-category="pronunciation">نطق ومحادثة (Speaking)</button>
+        <button type="button" class="filter-btn" data-category="slang">مصطلحات وعامية (Slang)</button>
+        <button type="button" class="filter-btn" data-category="beginners">من الصفر للمبتدئين (Beginners)</button>
+      </div>
+    </section>
+
+    <!-- شبكة عرض الدروس -->
+    <section>
+      <div id="lessons-grid" class="lessons-grid">
+        <!-- يتم ملء الدروس ديناميكياً بواسطة script.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- النافذة المنبثقة للدرس (Modal) بدون محرر أكواد -->
+  <div id="lesson-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <button type="button" id="close-modal-btn" class="modal-back-btn">
+            <i class="fa-solid fa-arrow-right"></i> العودة للدروس
+          </button>
+          <span id="modal-category" class="card-badge badge-grammar">تصنيف</span>
+        </div>
+      </div>
+
+      <div class="modal-body-scrollable">
+        <h2 id="modal-title" style="margin-bottom: 16px; font-size: 1.3rem; color: #fff;">عنوان الدرس</h2>
+        
+        <div class="modal-grid">
+          <!-- مشغل الفيديو وزر تنزيل الإنفوجراف -->
+          <div class="modal-video-column">
+            <div class="video-frame-wrapper">
+              <iframe id="modal-iframe" src="" title="شرح الدرس" allowfullscreen></iframe>
+            </div>
+
+            <!-- زر تنزيل الإنفوجراف العملاق -->
+            <button type="button" id="download-infographic-btn" class="infographic-download-cta">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>تنزيل إنفوجراف الدرس (ملخص شامل HD)</span>
+            </button>
+          </div>
+
+          <!-- ملخص الدرس والملاحظات والمفردات -->
+          <div class="modal-details-column">
+            <div class="lesson-meta-box">
+              <div>
+                <h3 class="section-subtitle"><i class="fa-solid fa-circle-info"></i> نبذة عن الدرس</h3>
+                <p id="modal-desc" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+              </div>
+
+              <div>
+                <h3 class="section-subtitle"><i class="fa-solid fa-lightbulb"></i> أهم القواعد والملاحظات الذهبية</h3>
+                <ul id="modal-notes-list" class="notes-list"></ul>
+              </div>
+
+              <div>
+                <h3 class="section-subtitle"><i class="fa-solid fa-book-open"></i> المفردات والتعبيرات (Vocabulary)</h3>
+                <div class="vocab-table-wrapper">
+                  <table class="vocab-table">
+                    <thead>
+                      <tr>
+                        <th>English Term</th>
+                        <th>المعنى بالعربية</th>
+                      </tr>
+                    </thead>
+                    <tbody id="modal-vocab-table"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 جميع الحقوق محفوظة لـ <strong>أكاديمية نيو واي | New Way Academy</strong> - إشراف الأستاذ <strong>عادل طاهر</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
