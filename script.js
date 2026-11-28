@@ -435,3 +435,9 @@ function registerServiceWorker() {
     });
   }
 }
+
+// دعم فتح الدرس المباشر عبر الرابط (مثل: ?lesson=1)
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.has('lesson')) {
+  setTimeout(() => openLessonModal(parseInt(urlParams.get('lesson'))), 300);
+}
