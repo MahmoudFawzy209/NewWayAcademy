@@ -120,13 +120,29 @@ const LESSONS = [
 let currentLesson = null;
 let currentFilter = 'all';
 
-document.addEventListener('DOMContentLoaded', () => {
+// دالة تهيئة التطبيق
+function initApp() {
   renderLessons();
   setupFilters();
   setupSearch();
   setupModalEvents();
   registerServiceWorker();
-});
+
+  // فحص رابط الدرس المباشر بعد تجهيز الواجهة بالكامل
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('lesson')) {
+    const lessonId = parseInt(urlParams.get('lesson'));
+    if (!isNaN(lessonId)) {
+      openLessonModal(lessonId);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 
 // عرض قائمة الدروس
 function renderLessons(list = LESSONS) {
@@ -794,8 +810,4 @@ function registerServiceWorker() {
   }
 }
 
-// دعم فتح الدرس المباشر عبر الرابط (مثل: ?lesson=1)
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.has('lesson')) {
-  openLessonModal(parseInt(urlParams.get('lesson')));
-}
+
