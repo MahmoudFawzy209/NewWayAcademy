@@ -119,9 +119,12 @@ const LESSONS = [
 // المتغيرات العامة
 let currentLesson = null;
 let currentFilter = 'all';
+let isLessonsExpanded = false;
 
 // دالة تهيئة التطبيق
 function initApp() {
+  setupThemeToggle();
+  setupLoadMoreBtn();
   renderLessons();
   setupFilters();
   setupSearch();
@@ -138,15 +141,53 @@ function initApp() {
   }
 }
 
+// دالة التحكم بالوضع الليلي والنهاري (مثل موقع شيفرة)
+function setupThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  if (!toggleBtn) return;
+
+  const savedTheme = localStorage.getItem('newway_theme') || 'dark';
+  applyTheme(savedTheme);
+
+  toggleBtn.addEventListener('click', () => {
+    const isLight = document.body.classList.contains('light-theme');
+    const newTheme = isLight ? 'dark' : 'light';
+    applyTheme(newTheme);
+    localStorage.setItem('newway_theme', newTheme);
+  });
+}
+
+function applyTheme(theme) {
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  if (theme === 'light') {
+    document.body.classList.add('light-theme');
+    if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-sun" style="color: #f59e0b;"></i>';
+  } else {
+    document.body.classList.remove('light-theme');
+    if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-moon" style="color: #38bdf8;"></i>';
+  }
+}
+
+// زر مشاهدة باقي الدروس
+function setupLoadMoreBtn() {
+  const btn = document.getElementById('load-more-lessons-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    isLessonsExpanded = true;
+    applyFilters();
+  });
+}
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);
 } else {
   initApp();
 }
 
-// عرض قائمة الدروس
+// عرض قائمة الدروس مع ميزة عرض أول 3 دروس فقط
 function renderLessons(list = LESSONS) {
   const container = document.getElementById('lessons-grid');
+  const loadMoreBox = document.getElementById('load-more-container');
   if (!container) return;
 
   if (list.length === 0) {
@@ -156,10 +197,22 @@ function renderLessons(list = LESSONS) {
         <p>لم نتمكن من العثور على دروس تطابق بحثك.</p>
       </div>
     `;
+    if (loadMoreBox) loadMoreBox.style.display = 'none';
     return;
   }
 
-  container.innerHTML = list.map(lesson => `
+  // عرض أول 3 دروس فقط في البداية ما لم يضغط الزائر على زر التوسيع
+  const displayList = (!isLessonsExpanded && list.length > 3) ? list.slice(0, 3) : list;
+
+  if (loadMoreBox) {
+    if (!isLessonsExpanded && list.length > 3) {
+      loadMoreBox.style.display = 'flex';
+    } else {
+      loadMoreBox.style.display = 'none';
+    }
+  }
+
+  container.innerHTML = displayList.map(lesson => `
     <article class="lesson-card" onclick="openLessonModal(${lesson.id})">
       <div class="card-thumb-wrapper">
         <img src="https://i.ytimg.com/vi/${lesson.youtubeId}/hqdefault.jpg" alt="${lesson.title}" loading="lazy" class="card-thumb">

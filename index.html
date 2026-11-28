@@ -16,7 +16,7 @@
 
   <!-- الخطوط والأيقونات -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <div class="bg-glow-layer"></div>
@@ -32,8 +32,11 @@
         </div>
       </a>
 
-      <!-- روابط السوشيال ميديا الخاصة بالقناة -->
+      <!-- روابط السوشيال ميديا الخاصة بالقناة وزر الوضع الليلي/النهاري -->
       <div class="header-socials">
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="تبديل الوضع الليلي / النهاري">
+          <i class="fa-solid fa-moon"></i>
+        </button>
         <a href="https://www.youtube.com/@-newwayacademy4621" target="_blank" rel="noopener" class="social-link yt" title="قناة يوتيوب">
           <i class="fa-brands fa-youtube"></i>
         </a>
@@ -114,9 +117,16 @@
     </section>
 
     <!-- شبكة عرض الدروس -->
-    <section>
+    <section class="lessons-showcase-section">
       <div id="lessons-grid" class="lessons-grid">
         <!-- يتم ملء الدروس ديناميكياً بواسطة script.js -->
+      </div>
+      <!-- زر سهم لمشاهدة باقي الدروس -->
+      <div id="load-more-container" class="load-more-wrapper">
+        <button type="button" id="load-more-lessons-btn" class="load-more-btn">
+          <span>لمشاهدة باقي الدروس.. اضغط هنا</span>
+          <i class="fa-solid fa-angles-down"></i>
+        </button>
       </div>
     </section>
   </main>
@@ -235,6 +245,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
