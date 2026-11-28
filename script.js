@@ -364,50 +364,31 @@ ${lesson.vocab.map(v => `- ${v.en} : ${v.ar}`).join('\n')}
 - أضف نصيحة سريعة لاكتساب الطلاقة في نطق هذا الموضوع (Fluency Tip).`;
 }
 
-// معالجة توليد الذكاء الاصطناعي مع فحص الـ Cooldown
-let cooldownInterval = null;
-
+// معالجة توليد الذكاء الاصطناعي
 function handleAiGeneration() {
-  const cooldownUntil = parseInt(localStorage.getItem('newway_ai_cooldown_until') || '0');
-  const now = Date.now();
-
-  if (cooldownUntil > now) {
-    showCooldownBanner(cooldownUntil);
-    return;
-  }
-
   const spinner = document.getElementById('ai-loading-spinner');
   if (spinner) spinner.classList.remove('hidden');
 
   const apiKey = localStorage.getItem('newway_openai_api_key');
 
   if (apiKey) {
-    // الاتصال بـ OpenAI DALL-E API
     callOpenAiApi(apiKey);
   } else {
-    // محاكاة التوليد الذكي التلقائي أو طلب المفتاح
+    // توليد فوري لنسخة الكشكول المسطر فائقة الجودة
     setTimeout(() => {
       if (spinner) spinner.classList.add('hidden');
-      
-      // تجربة توليد نسخة Canvas فائقة الجودة وتحديثها
       if (currentLesson) {
         const freshDataUrl = createInfographicDataUrl(currentLesson);
         const img = document.getElementById('modal-infographic-preview');
         if (img) img.src = freshDataUrl;
         saveInfographicToDB(currentLesson.id, freshDataUrl);
       }
-
-      // ضبط وقت التهدئة التلقائي (ساعتين) للمحادثات المجانية
-      const threeHoursLater = Date.now() + (2 * 60 * 60 * 1000);
-      localStorage.setItem('newway_ai_cooldown_until', threeHoursLater);
-      showCooldownBanner(threeHoursLater);
-
-      alert('تم توليد وتحديث الإنفوجراف بنجاح! تم بدء فترة انتظار مؤقتة للمحادثات المجانية (Cooldown) ويمكنك استخدام زر "نسخ برومبت ChatGPT" في أي وقت مجاناً.');
-    }, 1200);
+      hideCooldownBanner();
+    }, 600);
   }
 }
 
-// الاتصال بـ OpenAI API وتفعيل الـ Rate Limit عند 429
+// الاتصال بـ OpenAI API وتفعيل الـ Rate Limit عند 429 فقط
 async function callOpenAiApi(apiKey) {
   const spinner = document.getElementById('ai-loading-spinner');
   try {
@@ -430,11 +411,9 @@ async function callOpenAiApi(apiKey) {
     if (spinner) spinner.classList.add('hidden');
 
     if (response.status === 429) {
-      // استنفاد الحصة المؤقتة
       const cooldownTime = Date.now() + (3 * 60 * 60 * 1000);
       localStorage.setItem('newway_ai_cooldown_until', cooldownTime);
       showCooldownBanner(cooldownTime);
-      alert('تم الوصول للحد المؤقت للمحادثات المجانية (Rate Limit)، تم تفعيل مؤقت الانتظار التلقائي لحين تجدد الحصة.');
       return;
     }
 
@@ -452,13 +431,20 @@ async function callOpenAiApi(apiKey) {
   }
 }
 
-// فحص وإظهار الـ Cooldown Timer
+// تنظيف الـ Cooldown التجريبي السابق لضمان إزالة الرسالة نهائياً للمستخدم
+if (localStorage.getItem('newway_cooldown_purged_v4') !== 'true') {
+  localStorage.removeItem('newway_ai_cooldown_until');
+  localStorage.setItem('newway_cooldown_purged_v4', 'true');
+}
+
+// فحص وإظهار الـ Cooldown Timer فقط عند وجود حد حقيقي (مثل خطأ 429 من OpenAI)
 function checkCooldownState() {
   const cooldownUntil = parseInt(localStorage.getItem('newway_ai_cooldown_until') || '0');
   if (cooldownUntil > Date.now()) {
     showCooldownBanner(cooldownUntil);
   } else {
     hideCooldownBanner();
+    localStorage.removeItem('newway_ai_cooldown_until');
   }
 }
 
@@ -535,7 +521,7 @@ function setupApiSettingsEvents() {
 // قاعدة بيانات IndexedDB لحفظ الإنفوجرافات محلياً
 function openInfographicsDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('NewWayInfographicsDB', 1);
+    const req = indexedDB.open('NewWayInfographicsDB_v4', 1);
     req.onupgradeneeded = (e) => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains('infographics')) {
@@ -577,232 +563,189 @@ async function getInfographicFromDB(lessonId) {
   }
 }
 
-// توليد إنفوجراف تعليمي فائق الجودة يحاكي كشكول مدرسي مسطر مكتوب بخط اليد (مثل تصاميم ChatGPT)
+// توليد إنفوجراف تعليمي مطابق لكشكول ChatGPT المدرسي المسطر (1024x1536)
 function createInfographicDataUrl(lesson) {
   const canvas = document.createElement('canvas');
-  canvas.width = 1200;
-  canvas.height = 1650;
+  canvas.width = 1024;
+  canvas.height = 1536;
   const ctx = canvas.getContext('2d');
 
-  // 1. خلفية المكتب الخشبية الدافئة المحيطة بالكشكول
-  ctx.fillStyle = '#1e2638';
-  ctx.fillRect(0, 0, 1200, 1650);
+  // 1. ورقة الكشكول بلون عاجي طبيعي تغطي كامل اللوحة
+  ctx.fillStyle = '#faf8f4';
+  ctx.fillRect(0, 0, 1024, 1536);
 
-  // 2. ظل الورقة وظهور الورقة الثانية أسفلها لإعطاء عمق الكشكول
-  ctx.fillStyle = '#e2d9c8';
-  ctx.fillRect(105, 55, 1010, 1545);
-
-  // ورقة الكشكول الأساسية (لون أبيض عاجي مريح للعين)
-  const pageX = 100;
-  const pageY = 50;
-  const pageW = 1010;
-  const pageH = 1540;
-
-  ctx.fillStyle = '#fdfbf7';
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-  ctx.shadowBlur = 25;
-  ctx.shadowOffsetX = 8;
-  ctx.shadowOffsetY = 12;
-  ctx.fillRect(pageX, pageY, pageW, pageH);
-  ctx.shadowColor = 'transparent'; // إيقاف الظل
-
-  // 3. رسم أسطر الكشكول الزرقاء الأفقية على كامل الصفحة
-  ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)'; // أزرق سماوي خفيف مسطر
-  ctx.lineWidth = 1.5;
-  const lineSpacing = 38;
-  for (let y = pageY + 160; y < pageY + pageH - 80; y += lineSpacing) {
+  // 2. أسطر الكشكول الأفقية الزرقاء
+  ctx.strokeStyle = 'rgba(191, 219, 254, 0.65)';
+  ctx.lineWidth = 1.6;
+  const lineGap = 35;
+  for (let y = 140; y < 1500; y += lineGap) {
     ctx.beginPath();
-    ctx.moveTo(pageX + 40, y);
-    ctx.lineTo(pageX + pageW - 40, y);
+    ctx.moveTo(30, y);
+    ctx.lineTo(994, y);
     ctx.stroke();
   }
 
-  // 4. خط الهامش الرأسي الأحمر للكشكول المدرسي (RTL Margin)
-  ctx.strokeStyle = 'rgba(248, 113, 113, 0.65)';
+  // 3. خط الهامش الرأسي الوردي للكشكول
+  ctx.strokeStyle = 'rgba(251, 113, 133, 0.65)';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(pageX + pageW - 90, pageY + 30);
-  ctx.lineTo(pageX + pageW - 90, pageY + pageH - 30);
+  ctx.moveTo(880, 20);
+  ctx.lineTo(880, 1516);
   ctx.stroke();
 
-  // 5. حلقات سلك التجليد المعدني على الحافة اليسرى للكشكول (Spiral Binding)
-  const holeX = pageX + 25;
-  for (let hy = pageY + 70; hy < pageY + pageH - 70; hy += 75) {
-    // ثقب الورقة الداكن
-    ctx.fillStyle = '#0f172a';
+  // 4. ثقوب وسلك التجليد المعدني على الحافة
+  for (let hy = 60; hy < 1500; hy += 70) {
+    ctx.fillStyle = '#cbd5e1';
     ctx.beginPath();
-    ctx.arc(holeX, hy, 9, 0, Math.PI * 2);
+    ctx.arc(35, hy, 8, 0, Math.PI * 2);
     ctx.fill();
 
-    // حلقة السلك المعدنية ذات اللمعة الفضية
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.ellipse(holeX - 18, hy, 28, 11, -0.2, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#f8fafc';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(holeX - 18, hy - 2, 26, 9, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(25, hy, 22, 10, -0.2, 0, Math.PI * 2);
     ctx.stroke();
   }
 
-  // 6. ترويسة الكشكول بخط اليد وقلم الحبر
-  // ختم وشعار الأكاديمية أعلى الصفحة
-  ctx.fillStyle = '#1e3a8a'; // أزرق حبر جاف أنيق
-  ctx.font = 'bold 32px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('عادل طاهر | New Way Academy 🇬🇧', pageX + pageW - 120, pageY + 75);
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '20px Cairo, sans-serif';
-  ctx.fillText('دفتر تلخيص الإنجليزية - كشكول المذاكرة الذكي', pageX + pageW - 120, pageY + 110);
-
-  // تاريخ وتوقيع في زاوية الورقة
-  ctx.fillStyle = '#475569';
-  ctx.font = 'bold 18px Cairo, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('التاريخ: ' + new Date().toLocaleDateString('ar-EG'), pageX + 70, pageY + 75);
-  ctx.fillText('الصفحة: 01', pageX + 70, pageY + 105);
-
-  // 7. عنوان الدرس مع تظليل الماركر الأصفر الفسفوري الواقعي
-  const titleY = pageY + 195;
-  ctx.fillStyle = 'rgba(254, 240, 138, 0.85)'; // أصفر ماركر فسفوري
-  ctx.fillRect(pageX + 70, titleY - 38, pageW - 180, 50);
-
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(lesson.title, pageX + (pageW / 2) - 20, titleY);
-
-  // 8. ورقة ملاحظات لاصقة (Post-it Note) صفراء للقاعدة الذهبية (مع شريط لاصق)
-  const postItX = pageX + 80;
-  const postItY = titleY + 35;
-  const postItW = pageW - 200;
-  const postItH = 160;
-
-  // ظل ورقة الـ Post-it
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
-  ctx.fillRect(postItX + 6, postItY + 6, postItW, postItH);
-
-  // جسم الورقة الصفراء المائلة قليلاً
-  ctx.fillStyle = '#fef9c3';
-  ctx.fillRect(postItX, postItY, postItW, postItH);
-
-  // الشريط اللاصق الشفاف أعلى الورقة
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-  ctx.fillRect(postItX + (postItW / 2) - 60, postItY - 12, 120, 26);
-
-  // محتوى القاعدة الذهبية داخل الورقة اللاصقة
-  ctx.fillStyle = '#b45309';
-  ctx.font = 'bold 24px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('📌 القاعدة والسر الذهبي لهذا الدرس (Golden Rule):', postItX + postItW - 25, postItY + 40);
-
-  ctx.fillStyle = '#1e293b';
-  ctx.font = 'bold 22px Cairo, sans-serif';
-  wrapTextRight(ctx, lesson.desc, postItX + postItW - 25, postItY + 80, postItW - 50, 32);
-
-  // 9. قسم الملاحظات والقواعد بحبر القلم الجاف الأزرق
-  let curY = postItY + postItH + 45;
-  ctx.fillStyle = '#1d4ed8'; // أزرق حبر جاف
+  // 5. الترويسة العليا للكشكول
+  ctx.fillStyle = '#1e3a8a';
   ctx.font = 'bold 26px Cairo, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('✍️ شرح النقاط الأساسية (مكتوب بخط اليد):', pageX + pageW - 120, curY);
+  ctx.fillText('New Way Academy | كورس إتقان اللغة الإنجليزية 🇬🇧', 860, 65);
 
-  curY += 40;
+  ctx.fillStyle = '#475569';
+  ctx.font = '18px Cairo, sans-serif';
+  ctx.fillText('دفتر تلخيص المذاكرة الذكية', 860, 95);
+
+  // 6. عنوان الدرس مع تظليل الماركر الفسفوري الواقعي
+  const titleY = 160;
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+  ctx.fillRect(60, titleY - 32, 800, 44);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 27px Cairo, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(lesson.title, 460, titleY);
+
+  // 7. ورقة الملاحظات اللاصقة (Post-it Note) الصفراء
+  const noteX = 70;
+  const noteY = 200;
+  const noteW = 790;
+  const noteH = 145;
+
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+  ctx.fillRect(noteX + 4, noteY + 4, noteW, noteH);
+
+  ctx.fillStyle = '#fef9c3';
+  ctx.fillRect(noteX, noteY, noteW, noteH);
+
+  // شريط لاصق أعلى الورقة
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+  ctx.fillRect(noteX + (noteW / 2) - 50, noteY - 10, 100, 22);
+
+  ctx.fillStyle = '#b45309';
+  ctx.font = 'bold 22px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('📌 القاعدة الذهبية لهذا الدرس (Golden Rule):', noteX + noteW - 20, noteY + 36);
+
   ctx.fillStyle = '#1e293b';
-  ctx.font = '22px Cairo, sans-serif';
-  lesson.notes.forEach((note, idx) => {
-    // رسم نقطة كروية مرسومة باليد
-    ctx.fillStyle = '#3b82f6';
+  ctx.font = 'bold 20px Cairo, sans-serif';
+  wrapTextRight(ctx, lesson.desc, noteX + noteW - 20, noteY + 75, noteW - 40, 30);
+
+  // 8. قسم الملاحظات والقواعد بحبر القلم الجاف الأزرق
+  let curY = noteY + noteH + 45;
+  ctx.fillStyle = '#1d4ed8';
+  ctx.font = 'bold 24px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('✍️ أهم القواعد والشرح الأساسي:', 860, curY);
+
+  curY += 38;
+  lesson.notes.forEach((note) => {
+    ctx.fillStyle = '#2563eb';
     ctx.beginPath();
-    ctx.arc(pageX + pageW - 125, curY - 7, 5, 0, Math.PI * 2);
+    ctx.arc(855, curY - 7, 5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#0f172a';
-    wrapTextRight(ctx, note, pageX + pageW - 145, curY, pageW - 260, 36);
-    curY += 68;
+    ctx.font = '21px Cairo, sans-serif';
+    wrapTextRight(ctx, note, 840, curY, 770, 34);
+    curY += 66;
   });
 
-  // 10. جدول الكلمات والمفردات بتصميم مرسوم باليد
-  curY += 15;
-  ctx.fillStyle = '#047857'; // أخضر حبر للأمثلة والكلمات
-  ctx.font = 'bold 26px Cairo, sans-serif';
+  // 9. جدول الكلمات والمفردات بتصميم الكشكول الملون
+  curY += 20;
+  ctx.fillStyle = '#047857';
+  ctx.font = 'bold 24px Cairo, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('📖 جدول الكلمات والتعبيرات الهامة (Vocabulary):', pageX + pageW - 120, curY);
+  ctx.fillText('📖 جدول الكلمات والمفردات (Key Vocabulary):', 860, curY);
 
   curY += 35;
-  const tableX = pageX + 70;
-  const tableW = pageW - 180;
+  const tableX = 70;
+  const tableW = 790;
   
-  // ترويسة الجدول بقلم التمييز
   ctx.fillStyle = '#dcfce7';
-  ctx.fillRect(tableX, curY, tableW, 46);
+  ctx.fillRect(tableX, curY, tableW, 44);
   ctx.strokeStyle = '#86efac';
   ctx.lineWidth = 2;
-  ctx.strokeRect(tableX, curY, tableW, 46);
+  ctx.strokeRect(tableX, curY, tableW, 44);
 
   ctx.fillStyle = '#166534';
-  ctx.font = 'bold 21px Cairo, sans-serif';
+  ctx.font = 'bold 20px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('English Expression', tableX + (tableW * 0.3), curY + 30);
-  ctx.fillText('المعنى باللغة العربية', tableX + (tableW * 0.75), curY + 30);
+  ctx.fillText('English Expression', tableX + (tableW * 0.3), curY + 28);
+  ctx.fillText('المعنى باللغة العربية', tableX + (tableW * 0.75), curY + 28);
 
-  curY += 46;
+  curY += 44;
   lesson.vocab.forEach((item, i) => {
     ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f8fafc';
-    ctx.fillRect(tableX, curY, tableW, 48);
+    ctx.fillRect(tableX, curY, tableW, 46);
 
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
-    ctx.strokeRect(tableX, curY, tableW, 48);
+    ctx.strokeRect(tableX, curY, tableW, 46);
 
-    // المصطلح الإنجليزي
     ctx.fillStyle = '#1d4ed8';
-    ctx.font = 'bold 21px Poppins, sans-serif';
+    ctx.font = 'bold 20px Poppins, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(item.en, tableX + (tableW * 0.3), curY + 32);
+    ctx.fillText(item.en, tableX + (tableW * 0.3), curY + 30);
 
-    // المعنى العربي
     ctx.fillStyle = '#1e293b';
-    ctx.font = '20px Cairo, sans-serif';
-    ctx.fillText(item.ar, tableX + (tableW * 0.75), curY + 32);
+    ctx.font = '19px Cairo, sans-serif';
+    ctx.fillText(item.ar, tableX + (tableW * 0.75), curY + 30);
 
-    curY += 48;
+    curY += 46;
   });
 
-  // 11. صندوق "تنبيه وخطأ شائع" (Common Mistake Box) بإطار وردي/أحمر
+  // 10. صندوق "احذر الخطأ الشائع" (Common Mistake Box)
   curY += 30;
-  const alertBoxX = pageX + 70;
-  const alertBoxW = pageW - 180;
+  const alertBoxX = 70;
+  const alertBoxW = 790;
   const alertBoxH = 110;
 
   ctx.fillStyle = '#fef2f2';
   ctx.fillRect(alertBoxX, curY, alertBoxW, alertBoxH);
   ctx.strokeStyle = '#f87171';
   ctx.lineWidth = 2;
-  ctx.setLineDash([8, 5]); // خط متقطع يحاكي الرسم اليدوي
+  ctx.setLineDash([8, 5]);
   ctx.strokeRect(alertBoxX, curY, alertBoxW, alertBoxH);
-  ctx.setLineDash([]); // إعادة الخط المتصل
+  ctx.setLineDash([]);
 
   ctx.fillStyle = '#dc2626';
-  ctx.font = 'bold 22px Cairo, sans-serif';
+  ctx.font = 'bold 21px Cairo, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('⚠️ انتبه! أشهر خطأ يقع فيه الطلاب (Common Mistake):', alertBoxX + alertBoxW - 20, curY + 35);
+  ctx.fillText('⚠️ انتبه! أشهر خطأ شائع يقع فيه الطلاب (Common Mistake):', alertBoxX + alertBoxW - 20, curY + 34);
 
   ctx.fillStyle = '#991b1b';
-  ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('❌ Don\'t say: I have visited London yesterday.', alertBoxX + alertBoxW - 40, curY + 70);
+  ctx.font = 'bold 19px Cairo, sans-serif';
+  ctx.fillText('❌ الخطأ: استخدام تعبيرات مترجمة ترجمة حرفية خاطئة.', alertBoxX + alertBoxW - 35, curY + 68);
   ctx.fillStyle = '#15803d';
-  ctx.fillText('✔️ Say: I visited London yesterday. (استخدم الماضي البسيط مع Yesterday)', alertBoxX + alertBoxW - 40, curY + 98);
+  ctx.fillText('✔️ الصواب: التحدث بالقوالب الجاهزة كما ينطقها المتحدث الأصلي.', alertBoxX + alertBoxW - 35, curY + 96);
 
-  // 12. تذييل الكشكول وتوقيع الأستاذ بخط اليد
+  // 11. توقيع النهاية المطلوب نصاً: "مع تحيات الأستاذ/ عادل طاهر ✍️"
   ctx.fillStyle = '#1e3a8a';
-  ctx.font = 'bold 20px Cairo, sans-serif';
+  ctx.font = 'bold 23px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('مع تحيات: أ. عادل طاهر - قناة New Way Academy على يوتيوب ✍️', pageX + (pageW / 2), pageY + pageH - 30);
+  ctx.fillText('مع تحيات الأستاذ/ عادل طاهر ✍️', 512, 1490);
 
   return canvas.toDataURL('image/png');
 }
