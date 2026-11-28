@@ -48,38 +48,52 @@
   </header>
 
   <main class="container">
-    <!-- قسم الواجهة الترحيبية -->
+    <!-- قسم الواجهة الترحيبية على نسق موقع شيفرة (عمودان: نصوص وأزرار يميناً، وبطاقة الأستاذ يساراً) -->
     <section class="hero-section">
-      <div class="hero-avatar-wrapper">
-        <img src="assets/adel_avatar.png" alt="المستر عادل طاهر" class="hero-avatar">
-        <span class="hero-badge-tag">مدرب لغة إنجليزية</span>
-      </div>
-      <h2 class="hero-title">تعلم الإنجليزية بطريقة مبسطة مع <span>New Way Academy</span></h2>
-      <p class="hero-desc">
-        رحلتك لإتقان اللغة الإنجليزية بثقة، من خلال قواعد واضحة، محادثات واقعية، وشرح مبسط لتفهم وتتحدث بطلاقة!
-      </p>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h2 class="hero-title">تعلم الإنجليزية بطريقة مبسطة مع <span>New Way Academy</span></h2>
+          <p class="hero-desc">
+            رحلتك لإتقان اللغة الإنجليزية بثقة، من خلال قواعد واضحة، محادثات واقعية، وشرح مبسط لتفهم وتتحدث بطلاقة!
+          </p>
+          <div class="hero-action-buttons">
+            <a href="https://www.youtube.com/@-newwayacademy4621?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-subscribe">
+              <i class="fa-brands fa-youtube"></i> الاشتراك في القناة
+            </a>
+            <a href="#lessons-section" class="btn btn-browse">
+              <i class="fa-solid fa-graduation-cap"></i> تصفح الدروس
+            </a>
+          </div>
+        </div>
 
-      <!-- شارات إحصائيات القناة -->
-      <div class="hero-stats">
-        <div class="stat-item"><i class="fa-solid fa-video"></i> <span>+300 فيديو تعليمي</span></div>
-        <div class="stat-item"><i class="fa-solid fa-eye"></i> <span>+140 ألف مشاهدة</span></div>
-        <div class="stat-item"><i class="fa-solid fa-users"></i> <span>+6 آلاف متابع</span></div>
+        <div class="hero-media">
+          <div class="teacher-promo-card">
+            <div class="promo-image-wrapper">
+              <img src="assets/adel_avatar.png" alt="أستاذ عادل طاهر مدرب لغة إنجليزية" class="teacher-promo-img">
+            </div>
+            <div class="promo-tag-badge">
+              <i class="fa-solid fa-award" style="color: #f59e0b;"></i> أ. عادل طاهر - مدرب لغة إنجليزية
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- شريط البحث والفلاتر -->
-    <section class="filter-search-section">
-      <div class="search-box-wrapper">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس، قاعدة، أو كلمة إنجليزية...">
-      </div>
+    <!-- شريط البحث والفلاتر (خانة البحث في أقصى اليسار مثل شيفرة) -->
+    <section id="lessons-section" class="filter-search-section">
+      <div class="section-top-row">
+        <div class="filters-bar">
+          <button type="button" class="filter-btn active" data-category="all">الكل (All)</button>
+          <button type="button" class="filter-btn" data-category="grammar">قواعد مبسطة</button>
+          <button type="button" class="filter-btn" data-category="pronunciation">نطق ومحادثة</button>
+          <button type="button" class="filter-btn" data-category="slang">مصطلحات وعامية</button>
+          <button type="button" class="filter-btn" data-category="vocabulary">مفردات وفروق</button>
+        </div>
 
-      <div class="filters-bar">
-        <button type="button" class="filter-btn active" data-category="all">الكل (All)</button>
-        <button type="button" class="filter-btn" data-category="grammar">قواعد مبسطة (Grammar)</button>
-        <button type="button" class="filter-btn" data-category="pronunciation">نطق ومحادثة (Speaking)</button>
-        <button type="button" class="filter-btn" data-category="slang">مصطلحات وعامية (Slang)</button>
-        <button type="button" class="filter-btn" data-category="beginners">من الصفر للمبتدئين (Beginners)</button>
+        <div class="search-box-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس أو كلمة إنجليزية...">
+        </div>
       </div>
     </section>
 
@@ -91,7 +105,7 @@
     </section>
   </main>
 
-  <!-- النافذة المنبثقة للدرس (Modal) بدون محرر أكواد -->
+  <!-- النافذة المنبثقة للدرس (Modal) -->
   <div id="lesson-modal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
@@ -107,46 +121,34 @@
         <h2 id="modal-title" style="margin-bottom: 16px; font-size: 1.3rem; color: #fff;">عنوان الدرس</h2>
         
         <div class="modal-grid">
-          <!-- مشغل الفيديو وزر تنزيل الإنفوجراف -->
+          <!-- مشغل الفيديو وزر الانتقال لليوتيوب أسفله -->
           <div class="modal-video-column">
             <div class="video-frame-wrapper">
               <iframe id="modal-iframe" src="" title="شرح الدرس" allowfullscreen></iframe>
             </div>
 
-            <!-- زر تنزيل الإنفوجراف العملاق -->
-            <button type="button" id="download-infographic-btn" class="infographic-download-cta">
-              <i class="fa-solid fa-file-arrow-down"></i>
-              <span>تنزيل إنفوجراف الدرس (ملخص شامل HD)</span>
-            </button>
+            <!-- زر الانتقال لمشاهدة كامل الكورس على يوتيوب أسفل الفيديو -->
+            <a id="modal-youtube-link" href="https://www.youtube.com/@-newwayacademy4621" target="_blank" rel="noopener" class="youtube-course-cta">
+              <i class="fa-brands fa-youtube"></i>
+              <span>اضغط هنا لمشاهدة كامل الكورس على القناة</span>
+            </a>
           </div>
 
-          <!-- ملخص الدرس والملاحظات والمفردات -->
-          <div class="modal-details-column">
-            <div class="lesson-meta-box">
-              <div>
-                <h3 class="section-subtitle"><i class="fa-solid fa-circle-info"></i> نبذة عن الدرس</h3>
-                <p id="modal-desc" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          <!-- صندوق عرض الإنفوجراف وزر التنزيل أسفل منه -->
+          <div class="modal-infographic-column">
+            <div class="infographic-showcase-box">
+              <div class="infographic-box-header">
+                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b;"></i> إنفوجراف وملخص الدرس الذكي</h3>
               </div>
-
-              <div>
-                <h3 class="section-subtitle"><i class="fa-solid fa-lightbulb"></i> أهم القواعد والملاحظات الذهبية</h3>
-                <ul id="modal-notes-list" class="notes-list"></ul>
+              <div class="infographic-img-container">
+                <img id="modal-infographic-preview" src="" alt="إنفوجراف وملخص الدرس" class="infographic-live-img">
               </div>
-
-              <div>
-                <h3 class="section-subtitle"><i class="fa-solid fa-book-open"></i> المفردات والتعبيرات (Vocabulary)</h3>
-                <div class="vocab-table-wrapper">
-                  <table class="vocab-table">
-                    <thead>
-                      <tr>
-                        <th>English Term</th>
-                        <th>المعنى بالعربية</th>
-                      </tr>
-                    </thead>
-                    <tbody id="modal-vocab-table"></tbody>
-                  </table>
-                </div>
-              </div>
+              
+              <!-- زر تنزيل الإنفوجراف يظهر أسفل صورة الإنفوجراف مباشرة -->
+              <button type="button" id="download-infographic-btn" class="infographic-download-cta">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>تنزيل إنفوجراف الدرس (ملخص شامل HD)</span>
+              </button>
             </div>
           </div>
         </div>

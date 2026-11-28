@@ -1,117 +1,117 @@
-// بيانات دروس أكاديمية نيو واي - مستر عادل طاهر
+// بيانات الدروس الحقيقية لقناة عادل طاهر - New Way Academy
 const LESSONS = [
   {
     id: 1,
-    title: "أسرار زمن المضارع البسيط في 15 دقيقة | Present Simple",
+    title: "1- ما الفرق بين Should have - Could have - Would have ؟",
     category: "grammar",
     categoryLabel: "قواعد مبسطة",
-    youtubeId: "W98pZ_5-7uY",
-    duration: "15:20",
-    desc: "شرح مبسط وشامل لأهم زمن في اللغة الإنجليزية: تكوينه، استخداماته الحقيقية، والفرق بين العادات والحقائق.",
+    youtubeId: "MM70RtCh-dk",
+    duration: "11:25",
+    desc: "شرح الفروق الجوهرية الدقيقة بين أفعال اللوم والتمني والاحتمالية في الماضي بأسلوب شيق ومبسط.",
     notes: [
-      "التكوين: الفاعل المفرد يأخذ (He, She, It + Verb-s)، والجمع (I, We, They, You + Base Verb).",
-      "الاستخدام: التعبير عن العادات اليومية (Habits) والحقائق الثابتة (Facts).",
-      "الكلمات الدالة: Always (دائماً), Usually (عادةً), Often (غالباً), Sometimes (أحياناً)."
+      "Should have + P.P: للوم والندم على شيء كان ينبغي فعله في الماضي ولم يحدث.",
+      "Could have + P.P: للتعبير عن إمكانية أو قدرة كانت متاحة في الماضي لكنك اخترت عدم فعلها.",
+      "Would have + P.P: كان سيحدث شرط لو تغيرت الظروف (الماضي الافتراضي - الحالة الشرطية الثالثة)."
     ],
     vocab: [
-      { en: "Habitual action", ar: "حدث أو عادة متكررة" },
-      { en: "Universal truth", ar: "حقيقة علمية ثابتة" },
-      { en: "Daily routine", ar: "الروتين اليومي" }
+      { en: "Should have studied", ar: "كان ينبغي أن أذاكر (ندم)" },
+      { en: "Could have helped", ar: "كان بإمكاني المساعدة (قدرة لم تستغل)" },
+      { en: "Would have come", ar: "كنت سآتي لو علمت (افتراض)" }
     ]
   },
   {
     id: 2,
-    title: "كيف تنطق مثل المتحدث الأصلي؟ أسرار الربط الصوتي | Connected Speech",
-    category: "pronunciation",
-    categoryLabel: "نطق ومحادثة",
-    youtubeId: "n0QG3c3sPjE",
-    duration: "12:45",
-    desc: "تعلم كيف يدمج المتحدثون الأصليون الكلمات معاً، ولماذا لا تفهم الأفلام بدون ترجمة وكيف تتغلب على هذه المشكلة.",
+    title: "11- تعلم من الافلام - Movies (الحلقة 11)",
+    category: "slang",
+    categoryLabel: "مصطلحات وعامية",
+    youtubeId: "DvrDE48CoP0",
+    duration: "08:45",
+    desc: "أقوى التعبيرات اليومية والجمل الدارجة المستخدمة في السينما الأمريكية مع النطق الصحيح.",
     notes: [
-      "الوصل الصوتي (Linking): عند انتهاء كلمة بصامت وبدء التالية بمتحرك يتم دمجهما ككلمة واحدة.",
-      "إسقاط الأصوات (Elision): مثل إسقاط حرف t في عبارة Next door لتصبح Nex-door.",
-      "اختصارات الكلام السريع: Going to = Gonna, Want to = Wanna."
+      "الاستماع لمقاطع الأفلام يساعد على تدريب الأذن على النطق الطبيعي والسرعة الواقعية.",
+      "التركيز على نبرة الصوت (Intonation) وسياق المحادثة بدلاً من الترجمة الحرفية.",
+      "تكرار الجملة بصوت عالٍ ومحاكاة الممثل (Shadowing Technique)."
     ],
     vocab: [
-      { en: "Connected Speech", ar: "الكلام المتصل / الربط الصوتي" },
-      { en: "Native Speaker", ar: "المتحدث الأصلي باللغة" },
-      { en: "Fluency", ar: "الطلاقة في الحديث" }
+      { en: "Don't sweat it", ar: "لا تقلق / لا تشغل بالك" },
+      { en: "It's on me", ar: "الحساب عليّ هذه المرة" },
+      { en: "Cut to the chase", ar: "ادخل في الموضوع مباشرة" }
     ]
   },
   {
     id: 3,
-    title: "أشهر 10 تعبيرات عامية شائعة في الشارع والأفلام | American Slang",
-    category: "slang",
-    categoryLabel: "مصطلحات وعامية",
-    youtubeId: "7qJ3vj7iWjU",
-    duration: "10:30",
-    desc: "تعبيرات ومصطلحات لا تدرس في الكتب المدرسية ولكن يستخدمها الجميع في الحياة اليومية والدراما.",
+    title: "3- أهم ادوات النفى فى اللغة الانجليزية (Dis- Un -Im - In)",
+    category: "grammar",
+    categoryLabel: "قواعد مبسطة",
+    youtubeId: "9qDpk9ufziE",
+    duration: "09:15",
+    desc: "قواعد البادئات السلبية (Prefixes) وكيف تحول الكلمات إلى أضدادها بدقة وسهولة.",
     notes: [
-      "Piece of cake = شيء سهل جداً للغاية (أسهل مما تتخيل).",
-      "Hit the books = البدء في المذاكرة والاجتهاد.",
-      "Under the weather = أشعر بوعكة صحية طفيفة أو إرهاق."
+      "البادئة (Un-): أشهر بادئات النفي وتستخدم مع كثير من الصفات (Happy -> Unhappy).",
+      "البادئة (Dis-): غالباً تأتي مع الأفعال والصفات (Agree -> Disagree, Honest -> Dishonest).",
+      "البادئة (Im-): غالباً تسبق الكلمات التي تبدأ بحرف m أو p (Possible -> Impossible)."
     ],
     vocab: [
-      { en: "Slang", ar: "اللغة العامية الدارجة" },
-      { en: "Idiom", ar: "تعبير اصطلاحي مجازي" },
-      { en: "Catch you later", ar: "أراك لاحقاً / سلام" }
+      { en: "Unacceptable", ar: "غير مقبول" },
+      { en: "Disagreeable", ar: "لا يطاق / لا يوافق" },
+      { en: "Impossible", ar: "مستحيل / غير ممكن" }
     ]
   },
   {
     id: 4,
-    title: "كيف تبدأ من الصفر؟ تكوين الجملة الإنجليزية البسيطة",
-    category: "beginners",
-    categoryLabel: "للمبتدئين من الصفر",
-    youtubeId: "W98pZ_5-7uY",
-    duration: "18:10",
-    desc: "القاعدة الذهبية لتكوين أي جملة إنجليزية بدون تردد أو أخطاء شائعة (الفاعل + الفعل + المفعول).",
+    title: "2- ما الفرق بين Fast - Quick ؟",
+    category: "vocabulary",
+    categoryLabel: "مفردات وفروق",
+    youtubeId: "kmDNuI3HzNE",
+    duration: "07:30",
+    desc: "الفروق اللغوية بين الكلمات المترادفة في السرعة ومتى تستخدم كلاً منهما في السياق الصحيح.",
     notes: [
-      "الترتيب الثابت: في الإنجليزية نبدأ دائماً بالفاعل (Subject) ثم الفعل (Verb).",
-      "الضمائر الأساسية: I (أنا), He (هو), She (هي), It (هو/هي لغير العاقل).",
-      "لا يوجد جملة بدون فعل في اللغة الإنجليزية على عكس اللغة العربية."
+      "Fast: تركز على السرعة المستمرة للحركة (مثل سيارة سريعة Fast car، أو عداء سريع Fast runner).",
+      "Quick: تركز على قصر المدة الزمنية أو الاستجابة السريعة (مثل قرار سريع Quick decision).",
+      "Fast يمكن أن تكون صفة وظرف (He runs fast)، بينما Quick صفة وظرفها Quickly."
     ],
     vocab: [
-      { en: "Subject", ar: "الفاعل في الجملة" },
-      { en: "Predicate", ar: "الخبر أو تتمة الجملة" },
-      { en: "Sentence Structure", ar: "بناء وتركيب الجملة" }
+      { en: "Fast food", ar: "طعام سريع التحضير" },
+      { en: "Quick shower", ar: "دش سريع (وقت قصير)" },
+      { en: "Quick glance", ar: "نظرة سريعة خاطفة" }
     ]
   },
   {
     id: 5,
-    title: "الفرق الجوهري بين Present Perfect و Past Simple | الماضي والمضارع التام",
-    category: "grammar",
-    categoryLabel: "قواعد مبسطة",
-    youtubeId: "n0QG3c3sPjE",
-    duration: "16:40",
-    desc: "التفرقة الحاسمة بين الماضي المنتهي وأثر الحدث المستمر حتى الحاضر بأسلوب لن تنساه أبداً.",
+    title: "1- أهم الجمل اليومية فى اللغة الانجليزية ( الحلقة 1 )",
+    category: "pronunciation",
+    categoryLabel: "نطق ومحادثة",
+    youtubeId: "NfMaHAmCnpI",
+    duration: "10:05",
+    desc: "الجمل الأكثر تكراراً في الحياة اليومية لتتحدث بثقة وتلقائية بدون تردد.",
     notes: [
-      "الماضي البسيط (Past Simple): حدث بدأ وانتهى في وقت محدد بالماضي (Yesterday, ago).",
-      "المضارع التام (Present Perfect): حدث في الماضي وله أثر واضح في الحاضر أو خبرة حياتية.",
-      "كلمات السر: Since (منذ بداية المدة), For (لمدة إجمالية), Already (بالفعل)."
+      "حفظ القوالب الجاهزة (Chunks) أسرع بكثير في اكتساب الطلاقة من حفظ الكلمات المنفردة.",
+      "تدرّب يومياً على جمل المواقف الحياتية (في العمل، المطعم، التسوق).",
+      "الانتباه إلى أدوات الربط البسيطة لتكوين محادثة متصلة."
     ],
     vocab: [
-      { en: "Past experience", ar: "خبرة أو تجربة سابقة" },
-      { en: "Result in present", ar: "نتيجة حاضرة الآن" },
-      { en: "Time marker", ar: "ظرف أو دلالة زمنية" }
+      { en: "How come?", ar: "كيف حدث ذلك؟ / لماذا؟" },
+      { en: "Never mind", ar: "لا عليك / انسَ الأمر" },
+      { en: "I didn't catch that", ar: "لم أسمع / لم أفهم ما قلت" }
     ]
   },
   {
     id: 6,
-    title: "أقوى 20 جملة محادثة تحتاجها في السفر والمطار | Airport English",
+    title: "2- أهم الجمل اليومية فى اللغة الانجليزية ( الحلقة 2 )",
     category: "pronunciation",
     categoryLabel: "نطق ومحادثة",
-    youtubeId: "7qJ3vj7iWjU",
-    duration: "14:15",
-    desc: "الجمل الأكثر استخداماً عند حجز التذاكر، ختم الجوازات، والتعامل مع ضباط المطار وموظفي الفنادق.",
+    youtubeId: "5Epky3Lrc6o",
+    duration: "11:40",
+    desc: "المجموعة الثانية من أقوى الجمل التفاعلية والمحادثات اليومية لكسر حاجز الخوف.",
     notes: [
-      "عند الجوازات: Purpose of your visit? (ما هو غرض زيارتك؟)",
-      "عند الأمتعة: Where can I collect my baggage? (أين أستلم أمتعتي؟)",
-      "في الطائرة: Could I have a window seat? (هل يمكنني الحصول على مقعد بجوار النافذة؟)"
+      "استخدم التعبيرات الدارجة في سياقها الصحيح دون خوف من الوقوع في أخطاء.",
+      "الاستماع وتكرار النغمة الصوتية للأستاذ عادل طاهر يعطيك النطق الصحيح من أول مرة.",
+      "احتفظ بإنفوجراف كل درس للمراجعة السريعة قبل النوم."
     ],
     vocab: [
-      { en: "Boarding pass", ar: "بطاقة صعود الطائرة" },
-      { en: "Customs declaration", ar: "الإقرار الجمركي" },
-      { en: "Transit passenger", ar: "مسافر ترانزيت / عبور" }
+      { en: "Keep in touch", ar: "ابقَ على تواصل" },
+      { en: "Take your time", ar: "خذ كامل وقتك / على مهلك" },
+      { en: "Make yourself at home", ar: "البيت بيتك / اعتبر المكان مكانك" }
     ]
   }
 ];
@@ -146,7 +146,7 @@ function renderLessons(list = LESSONS) {
   container.innerHTML = list.map(lesson => `
     <article class="lesson-card" onclick="openLessonModal(${lesson.id})">
       <div class="card-thumb-wrapper">
-        <img src="https://img.youtube.com/vi/${lesson.youtubeId}/hqdefault.jpg" alt="${lesson.title}" loading="lazy" class="card-thumb">
+        <img src="https://i.ytimg.com/vi/${lesson.youtubeId}/hqdefault.jpg" alt="${lesson.title}" loading="lazy" class="card-thumb">
         <span class="card-duration"><i class="fa-regular fa-clock"></i> ${lesson.duration}</span>
         <div class="play-overlay"><i class="fa-solid fa-circle-play"></i></div>
       </div>
@@ -157,7 +157,7 @@ function renderLessons(list = LESSONS) {
         <h3 class="card-title">${lesson.title}</h3>
         <p class="card-desc">${lesson.desc}</p>
         <div class="card-footer">
-          <span class="btn-preview"><i class="fa-solid fa-eye"></i> عرض الدرس والملخص</span>
+          <span class="btn-preview"><i class="fa-solid fa-eye"></i> فتح الدرس والإنفوجراف</span>
           <span class="infographic-indicator" title="يتضمن إنفوجراف قابل للتنزيل"><i class="fa-solid fa-file-arrow-down"></i> إنفوجراف</span>
         </div>
       </div>
@@ -187,7 +187,6 @@ function setupSearch() {
   });
 }
 
-// تطبيق الفلتر والبحث معاً
 function applyFilters() {
   const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
   let filtered = LESSONS;
@@ -218,27 +217,23 @@ function openLessonModal(id) {
   const iframe = document.getElementById('modal-iframe');
   const title = document.getElementById('modal-title');
   const category = document.getElementById('modal-category');
-  const desc = document.getElementById('modal-desc');
-  const notesContainer = document.getElementById('modal-notes-list');
-  const vocabContainer = document.getElementById('modal-vocab-table');
+  const youtubeBtn = document.getElementById('modal-youtube-link');
+  const infographicImg = document.getElementById('modal-infographic-preview');
 
   iframe.src = `https://www.youtube.com/embed/${lesson.youtubeId}?autoplay=1&rel=0`;
   title.textContent = lesson.title;
   category.textContent = lesson.categoryLabel;
-  desc.textContent = lesson.desc;
 
-  // عرض الملاحظات الذهبية
-  notesContainer.innerHTML = lesson.notes.map(note => `
-    <li><i class="fa-solid fa-check-circle"></i> <span>${note}</span></li>
-  `).join('');
+  // رابط الانتقال لمشاهدة الكورس كاملاً على يوتيوب
+  if (youtubeBtn) {
+    youtubeBtn.href = `https://www.youtube.com/watch?v=${lesson.youtubeId}&list=PLBMDgAYW_t1a&index=1`;
+  }
 
-  // عرض جدول الكلمات
-  vocabContainer.innerHTML = lesson.vocab.map(item => `
-    <tr>
-      <td class="en-cell" dir="ltr"><strong>${item.en}</strong></td>
-      <td class="ar-cell">${item.ar}</td>
-    </tr>
-  `).join('');
+  // توليد وعرض صورة الإنفوجراف في صندوق الإنفوجراف المخصص
+  const infographicDataUrl = createInfographicDataUrl(lesson);
+  if (infographicImg) {
+    infographicImg.src = infographicDataUrl;
+  }
 
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -266,10 +261,15 @@ function setupModalEvents() {
     });
   }
 
+  // زر تنزيل الإنفوجراف أسفل صورة الإنفوجراف
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       if (currentLesson) {
-        generateAndDownloadInfographic(currentLesson);
+        const dataUrl = createInfographicDataUrl(currentLesson);
+        const link = document.createElement('a');
+        link.download = `Infographic-${currentLesson.title.replace(/[^a-zA-Z0-9أ-ي]/g, '_').substring(0, 35)}.png`;
+        link.href = dataUrl;
+        link.click();
       }
     });
   }
@@ -279,88 +279,88 @@ function setupModalEvents() {
   });
 }
 
-// توليد وتحميل الإنفوجراف الذكي عالي الدقة (HTML5 Canvas)
-function generateAndDownloadInfographic(lesson) {
+// توليد إنفوجراف تعليمي فائق الجودة يشبه تصاميم ChatGPT والإنفوجراف الاحترافي
+function createInfographicDataUrl(lesson) {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
-  canvas.height = 1500;
+  canvas.height = 1550;
   const ctx = canvas.getContext('2d');
 
-  // الخلفية الداكنة الفاخرة
-  const grad = ctx.createLinearGradient(0, 0, 0, 1500);
+  // الخلفية الداكنة المتدرجة
+  const grad = ctx.createLinearGradient(0, 0, 0, 1550);
   grad.addColorStop(0, '#090d16');
-  grad.addColorStop(0.5, '#0f172a');
+  grad.addColorStop(0.4, '#0f172a');
   grad.addColorStop(1, '#060911');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1200, 1500);
+  ctx.fillRect(0, 0, 1200, 1550);
 
-  // إطار تزييني خارجي
+  // إطار تزييني ذهبي وسماوي
   ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(30, 30, 1140, 1440);
+  ctx.lineWidth = 6;
+  ctx.strokeRect(30, 30, 1140, 1490);
 
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(45, 45, 1110, 1410);
+  ctx.strokeRect(45, 45, 1110, 1460);
 
-  // الترويسة العليا: اسم الأكاديمية والمدرس
+  // ترويسة الأكاديمية
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 36px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('عادل طاهر - New Way Academy', 600, 110);
+  ctx.fillText('عادل طاهر | New Way Academy', 600, 110);
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '24px Cairo, sans-serif';
-  ctx.fillText('ملخص وإنفوجراف الدرس التعليمي الشامل', 600, 160);
+  ctx.font = '22px Cairo, sans-serif';
+  ctx.fillText('✨ إنفوجراف وملخص الدرس التعليمي الشامل ✨', 600, 160);
 
-  // خط فاصل ذهبي
+  // خط فاصل
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(200, 190);
-  ctx.lineTo(1000, 190);
+  ctx.moveTo(180, 190);
+  ctx.lineTo(1020, 190);
   ctx.stroke();
 
   // عنوان الدرس
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 42px Cairo, sans-serif';
-  wrapText(ctx, lesson.title, 600, 260, 1000, 52);
+  ctx.font = 'bold 38px Cairo, sans-serif';
+  wrapText(ctx, lesson.title, 600, 255, 1020, 48);
 
-  // قسم الملاحظات الذهبية
+  // قسم القواعد والملاحظات الذهبية
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 32px Cairo, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('📌 أهم القواعد والملاحظات الذهبية:', 1080, 420);
+  ctx.fillText('📌 أهم القواعد والملاحظات الذهبية:', 1080, 410);
 
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '26px Cairo, sans-serif';
-  let curY = 480;
+  let curY = 470;
   lesson.notes.forEach((note, idx) => {
     const noteText = `${idx + 1}. ${note}`;
     wrapTextRight(ctx, noteText, 1080, curY, 960, 40);
-    curY += 90;
+    curY += 95;
   });
 
-  // خط فاصل للجدول
-  curY += 30;
+  // فاصل ديكوري
+  curY += 20;
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
   ctx.beginPath();
   ctx.moveTo(100, curY);
   ctx.lineTo(1100, curY);
   ctx.stroke();
 
-  // قسم المفردات والمصطلحات
+  // قسم الكلمات والمصطلحات
   curY += 60;
   ctx.fillStyle = '#10b981';
   ctx.font = 'bold 32px Cairo, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('📖 أهم الكلمات والتعبيرات (Vocabulary):', 1080, curY);
+  ctx.fillText('📖 أهم الكلمات والتعبيرات في الفيديو (Vocabulary):', 1080, curY);
 
   curY += 60;
-  // رسم ترويسة الجدول
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+  // رسم جدول الكلمات
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
   ctx.fillRect(100, curY, 1000, 55);
-  ctx.fillStyle = '#f8fafc';
+  ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 24px Cairo, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('English Term', 350, curY + 36);
@@ -368,35 +368,30 @@ function generateAndDownloadInfographic(lesson) {
 
   curY += 55;
   lesson.vocab.forEach((v, i) => {
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(15, 23, 42, 0.6)' : 'rgba(30, 41, 59, 0.4)';
-    ctx.fillRect(100, curY, 1000, 55);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(15, 23, 42, 0.7)' : 'rgba(30, 41, 59, 0.5)';
+    ctx.fillRect(100, curY, 1000, 60);
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 24px Cairo, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(v.en, 350, curY + 36);
+    ctx.fillText(v.en, 350, curY + 40);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '22px Cairo, sans-serif';
-    ctx.fillText(v.ar, 850, curY + 36);
+    ctx.font = '24px Cairo, sans-serif';
+    ctx.fillText(v.ar, 850, curY + 40);
 
-    curY += 55;
+    curY += 60;
   });
 
   // التذييل السفلي
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
-  ctx.font = 'bold 24px Cairo, sans-serif';
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 22px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('قناة عادل طاهر | New Way Academy على يوتيوب - تعلم بطريقة مبسطة', 600, 1420);
+  ctx.fillText('قناة عادل طاهر - تعلم اللغة الإنجليزية | New Way Academy على يوتيوب', 600, 1470);
 
-  // حفظ وتنزيل الصورة
-  const link = document.createElement('a');
-  link.download = `NewWay-${lesson.title.replace(/[^a-zA-Z0-9أ-ي]/g, '_').substring(0, 35)}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
+  return canvas.toDataURL('image/png');
 }
 
-// دوال مساعدة لالتفاف النص في Canvas
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
@@ -431,7 +426,6 @@ function wrapTextRight(ctx, text, x, y, maxWidth, lineHeight) {
   ctx.fillText(line, x, y);
 }
 
-// تسجيل الـ Service Worker للـ PWA
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
