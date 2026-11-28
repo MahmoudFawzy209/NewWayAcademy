@@ -7,15 +7,15 @@ const LESSONS = [
     categoryLabel: "قواعد مبسطة",
     youtubeId: "MM70RtCh-dk",
     duration: "11:25",
-    desc: "شرح الفروق الجوهرية الدقيقة بين أفعال اللوم والتمني والاحتمالية في الماضي بأسلوب شيق ومبسط.",
+    desc: "شرح الفروق الجوهرية الدقيقة بين أفعال اللوم والتمني والاحتمالية في الماضي بأسلوب شيق ومبسط",
     notes: [
-      "Should have + P.P: للوم والندم على شيء كان ينبغي فعله في الماضي ولم يحدث.",
-      "Could have + P.P: للتعبير عن إمكانية أو قدرة كانت متاحة في الماضي لكنك اخترت عدم فعلها.",
-      "Would have + P.P: كان سيحدث شرط لو تغيرت الظروف (الماضي الافتراضي - الحالة الشرطية الثالثة)."
+      "قاعدة Should have + P.P: للوم والندم على شيء كان ينبغي فعله في الماضي ولم يحدث",
+      "قاعدة Could have + P.P: للتعبير عن إمكانية أو قدرة كانت متاحة في الماضي لكنك لم تفعلها",
+      "قاعدة Would have + P.P: للتعبير عما كان سيحدث لو تغيرت الظروف (الماضي الافتراضي)"
     ],
     vocab: [
       { en: "Should have studied", ar: "كان ينبغي أن أذاكر (ندم)" },
-      { en: "Could have helped", ar: "كان بإمكاني المساعدة (قدرة لم تستغل)" },
+      { en: "Could have helped", ar: "كان بإمكاني المساعدة (قدرة)" },
       { en: "Would have come", ar: "كنت سآتي لو علمت (افتراض)" }
     ]
   },
@@ -26,11 +26,11 @@ const LESSONS = [
     categoryLabel: "مصطلحات وعامية",
     youtubeId: "DvrDE48CoP0",
     duration: "08:45",
-    desc: "أقوى التعبيرات اليومية والجمل الدارجة المستخدمة في السينما الأمريكية مع النطق الصحيح.",
+    desc: "أقوى التعبيرات اليومية والجمل الدارجة المستخدمة في السينما الأمريكية مع النطق الصحيح",
     notes: [
-      "الاستماع لمقاطع الأفلام يساعد على تدريب الأذن على النطق الطبيعي والسرعة الواقعية.",
-      "التركيز على نبرة الصوت (Intonation) وسياق المحادثة بدلاً من الترجمة الحرفية.",
-      "تكرار الجملة بصوت عالٍ ومحاكاة الممثل (Shadowing Technique)."
+      "الاستماع لمقاطع الأفلام يساعد على تدريب الأذن على النطق الطبيعي والسرعة الواقعية",
+      "التركيز على نبرة الصوت (Intonation) وسياق المحادثة بدلاً من الترجمة الحرفية",
+      "تكرار الجملة بصوت عالٍ ومحاكاة نطق الممثل (Shadowing Technique)"
     ],
     vocab: [
       { en: "Don't sweat it", ar: "لا تقلق / لا تشغل بالك" },
@@ -45,11 +45,11 @@ const LESSONS = [
     categoryLabel: "قواعد مبسطة",
     youtubeId: "9qDpk9ufziE",
     duration: "09:15",
-    desc: "قواعد البادئات السلبية (Prefixes) وكيف تحول الكلمات إلى أضدادها بدقة وسهولة.",
+    desc: "قواعد البادئات السلبية (Prefixes) وكيف تحول الكلمات إلى أضدادها بدقة وسهولة",
     notes: [
-      "البادئة (Un-): أشهر بادئات النفي وتستخدم مع كثير من الصفات (Happy -> Unhappy).",
-      "البادئة (Dis-): غالباً تأتي مع الأفعال والصفات (Agree -> Disagree, Honest -> Dishonest).",
-      "البادئة (Im-): غالباً تسبق الكلمات التي تبدأ بحرف m أو p (Possible -> Impossible)."
+      "البادئة Un-: أشهر بادئات النفي وتستخدم مع كثير من الصفات (Happy -> Unhappy)",
+      "البادئة Dis-: غالباً تأتي مع الأفعال والصفات (Agree -> Disagree, Honest -> Dishonest)",
+      "البادئة Im-: غالباً تسبق الكلمات التي تبدأ بحرف m أو p (Possible -> Impossible)"
     ],
     vocab: [
       { en: "Unacceptable", ar: "غير مقبول" },
@@ -64,11 +64,11 @@ const LESSONS = [
     categoryLabel: "مفردات وفروق",
     youtubeId: "kmDNuI3HzNE",
     duration: "07:30",
-    desc: "الفروق اللغوية بين الكلمات المترادفة في السرعة ومتى تستخدم كلاً منهما في السياق الصحيح.",
+    desc: "الفروق اللغوية بين الكلمات المترادفة في السرعة ومتى تستخدم كلاً منهما في السياق الصحيح",
     notes: [
-      "Fast: تركز على السرعة المستمرة للحركة (مثل سيارة سريعة Fast car، أو عداء سريع Fast runner).",
-      "Quick: تركز على قصر المدة الزمنية أو الاستجابة السريعة (مثل قرار سريع Quick decision).",
-      "Fast يمكن أن تكون صفة وظرف (He runs fast)، بينما Quick صفة وظرفها Quickly."
+      "كلمة Fast: تركز على السرعة المستمرة للحركة (مثل سيارة سريعة Fast car)",
+      "كلمة Quick: تركز على قصر المدة الزمنية أو الاستجابة السريعة (مثل قرار سريع Quick decision)",
+      "الفارق النحوي: كلمة Fast تأتي صفة وظرفاً، بينما Quick صفة وظرفها Quickly"
     ],
     vocab: [
       { en: "Fast food", ar: "طعام سريع التحضير" },
@@ -83,11 +83,11 @@ const LESSONS = [
     categoryLabel: "نطق ومحادثة",
     youtubeId: "NfMaHAmCnpI",
     duration: "10:05",
-    desc: "الجمل الأكثر تكراراً في الحياة اليومية لتتحدث بثقة وتلقائية بدون تردد.",
+    desc: "الجمل الأكثر تكراراً في الحياة اليومية لتتحدث بثقة وتلقائية بدون تردد",
     notes: [
-      "حفظ القوالب الجاهزة (Chunks) أسرع بكثير في اكتساب الطلاقة من حفظ الكلمات المنفردة.",
-      "تدرّب يومياً على جمل المواقف الحياتية (في العمل، المطعم، التسوق).",
-      "الانتباه إلى أدوات الربط البسيطة لتكوين محادثة متصلة."
+      "حفظ القوالب الجاهزة (Chunks) أسرع بكثير في اكتساب الطلاقة من حفظ الكلمات المنفردة",
+      "التدرب اليومي على جمل المواقف الحياتية في العمل والمطعم والتسوق",
+      "الانتباه إلى أدوات الربط البسيطة لتكوين محادثة متصلة وواثقة"
     ],
     vocab: [
       { en: "How come?", ar: "كيف حدث ذلك؟ / لماذا؟" },
@@ -102,11 +102,11 @@ const LESSONS = [
     categoryLabel: "نطق ومحادثة",
     youtubeId: "5Epky3Lrc6o",
     duration: "11:40",
-    desc: "المجموعة الثانية من أقوى الجمل التفاعلية والمحادثات اليومية لكسر حاجز الخوف.",
+    desc: "المجموعة الثانية من أقوى الجمل التفاعلية والمحادثات اليومية لكسر حاجز الخوف",
     notes: [
-      "استخدم التعبيرات الدارجة في سياقها الصحيح دون خوف من الوقوع في أخطاء.",
-      "الاستماع وتكرار النغمة الصوتية للأستاذ عادل طاهر يعطيك النطق الصحيح من أول مرة.",
-      "احتفظ بإنفوجراف كل درس للمراجعة السريعة قبل النوم."
+      "استخدم التعبيرات الدارجة في سياقها الصحيح دون خوف من الوقوع في أخطاء",
+      "الاستماع وتكرار النغمة الصوتية للأستاذ عادل طاهر يعطيك النطق الصحيح من أول مرة",
+      "احتفظ بإنفوجراف كل درس للمراجعة السريعة قبل النوم"
     ],
     vocab: [
       { en: "Keep in touch", ar: "ابقَ على تواصل" },
@@ -379,8 +379,8 @@ ${lesson.notes.map((n, i) => `${i + 1}. ${n}`).join('\n')}
 - جدول المفردات والتعبيرات الأساسية:
 ${lesson.vocab.map(v => `- ${v.en} : ${v.ar}`).join('\n')}
 
-- استخرج تنبيهاً ذكياً لأشهر خطأ شائع يقع فيه الطلاب مع بيان الصواب.
-- أضف نصيحة سريعة لاكتساب الطلاقة في نطق هذا الموضوع (Fluency Tip).`;
+- تذييل صفحة الكشكول في الأسفل بالتوقيع: "مع تحيات الأستاذ/ عادل طاهر ✍️".
+- أضف نصيحة سريعة ومبسطة لاكتساب الطلاقة (Fluency Tip).`;
 }
 
 // معالجة توليد الذكاء الاصطناعي
@@ -540,7 +540,7 @@ function setupApiSettingsEvents() {
 // قاعدة بيانات IndexedDB لحفظ الإنفوجرافات محلياً
 function openInfographicsDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('NewWayInfographicsDB_v4', 1);
+    const req = indexedDB.open('NewWayInfographicsDB_v5', 1);
     req.onupgradeneeded = (e) => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains('infographics')) {
@@ -582,22 +582,21 @@ async function getInfographicFromDB(lessonId) {
   }
 }
 
-// توليد إنفوجراف تعليمي مطابق لكشكول ChatGPT المدرسي المسطر (1024x1536)
+// توليد إنفوجراف تعليمي مطابق لكشكول ChatGPT المدرسي المسطر (1024x1180) بدون حشو
 function createInfographicDataUrl(lesson) {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
-  canvas.height = 1536;
+  canvas.height = 1180;
   const ctx = canvas.getContext('2d');
 
   // 1. ورقة الكشكول بلون عاجي طبيعي تغطي كامل اللوحة
   ctx.fillStyle = '#faf8f4';
-  ctx.fillRect(0, 0, 1024, 1536);
+  ctx.fillRect(0, 0, 1024, 1180);
 
   // 2. أسطر الكشكول الأفقية الزرقاء
   ctx.strokeStyle = 'rgba(191, 219, 254, 0.65)';
   ctx.lineWidth = 1.6;
-  const lineGap = 35;
-  for (let y = 140; y < 1500; y += lineGap) {
+  for (let y = 130; y < 1140; y += 34) {
     ctx.beginPath();
     ctx.moveTo(30, y);
     ctx.lineTo(994, y);
@@ -609,11 +608,11 @@ function createInfographicDataUrl(lesson) {
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(880, 20);
-  ctx.lineTo(880, 1516);
+  ctx.lineTo(880, 1150);
   ctx.stroke();
 
   // 4. ثقوب وسلك التجليد المعدني على الحافة
-  for (let hy = 60; hy < 1500; hy += 70) {
+  for (let hy = 60; hy < 1140; hy += 68) {
     ctx.fillStyle = '#cbd5e1';
     ctx.beginPath();
     ctx.arc(35, hy, 8, 0, Math.PI * 2);
@@ -626,15 +625,16 @@ function createInfographicDataUrl(lesson) {
     ctx.stroke();
   }
 
-  // 5. الترويسة العليا للكشكول
-  ctx.fillStyle = '#1e3a8a';
-  ctx.font = 'bold 26px Cairo, sans-serif';
+  // 5. الترويسة العليا للكشكول باتجاه RTL سليم
+  ctx.direction = 'rtl';
   ctx.textAlign = 'right';
-  ctx.fillText('New Way Academy | كورس إتقان اللغة الإنجليزية 🇬🇧', 860, 65);
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'bold 25px Cairo, sans-serif';
+  ctx.fillText('\u200Fكورس إتقان اللغة الإنجليزية - New Way Academy', 860, 65);
 
   ctx.fillStyle = '#475569';
   ctx.font = '18px Cairo, sans-serif';
-  ctx.fillText('دفتر تلخيص المذاكرة الذكية', 860, 95);
+  ctx.fillText('\u200Fدفتر تلخيص المذاكرة الذكية', 860, 95);
 
   // 6. عنوان الدرس مع تظليل الماركر الفسفوري الواقعي
   const titleY = 160;
@@ -642,15 +642,16 @@ function createInfographicDataUrl(lesson) {
   ctx.fillRect(60, titleY - 32, 800, 44);
 
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 27px Cairo, sans-serif';
+  ctx.font = 'bold 25px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(lesson.title, 460, titleY);
+  ctx.direction = 'rtl';
+  ctx.fillText('\u200F' + lesson.title, 460, titleY);
 
   // 7. ورقة الملاحظات اللاصقة (Post-it Note) الصفراء
   const noteX = 70;
-  const noteY = 200;
+  const noteY = 205;
   const noteW = 790;
-  const noteH = 145;
+  const noteH = 135;
 
   ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
   ctx.fillRect(noteX + 4, noteY + 4, noteW, noteH);
@@ -662,21 +663,23 @@ function createInfographicDataUrl(lesson) {
   ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
   ctx.fillRect(noteX + (noteW / 2) - 50, noteY - 10, 100, 22);
 
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
   ctx.fillStyle = '#b45309';
   ctx.font = 'bold 22px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('📌 القاعدة الذهبية لهذا الدرس (Golden Rule):', noteX + noteW - 20, noteY + 36);
+  ctx.fillText('\u200F📌 القاعدة الذهبية لهذا الدرس - Golden Rule', noteX + noteW - 20, noteY + 36);
 
   ctx.fillStyle = '#1e293b';
   ctx.font = 'bold 20px Cairo, sans-serif';
-  wrapTextRight(ctx, lesson.desc, noteX + noteW - 20, noteY + 75, noteW - 40, 30);
+  wrapTextRight(ctx, '\u200F' + lesson.desc, noteX + noteW - 20, noteY + 75, noteW - 40, 30);
 
   // 8. قسم الملاحظات والقواعد بحبر القلم الجاف الأزرق
   let curY = noteY + noteH + 45;
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
   ctx.fillStyle = '#1d4ed8';
   ctx.font = 'bold 24px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('✍️ أهم القواعد والشرح الأساسي:', 860, curY);
+  ctx.fillText('\u200F✍️ أهم القواعد والشرح الأساسي', 860, curY);
 
   curY += 38;
   lesson.notes.forEach((note) => {
@@ -687,18 +690,19 @@ function createInfographicDataUrl(lesson) {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '21px Cairo, sans-serif';
-    wrapTextRight(ctx, note, 840, curY, 770, 34);
-    curY += 66;
+    wrapTextRight(ctx, '\u200F' + note, 840, curY, 770, 34);
+    curY += 56;
   });
 
   // 9. جدول الكلمات والمفردات بتصميم الكشكول الملون
-  curY += 20;
+  curY += 15;
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
   ctx.fillStyle = '#047857';
   ctx.font = 'bold 24px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('📖 جدول الكلمات والمفردات (Key Vocabulary):', 860, curY);
+  ctx.fillText('\u200F📖 جدول الكلمات والمفردات - Key Vocabulary', 860, curY);
 
-  curY += 35;
+  curY += 32;
   const tableX = 70;
   const tableW = 790;
   
@@ -711,8 +715,10 @@ function createInfographicDataUrl(lesson) {
   ctx.fillStyle = '#166534';
   ctx.font = 'bold 20px Cairo, sans-serif';
   ctx.textAlign = 'center';
+  ctx.direction = 'ltr';
   ctx.fillText('English Expression', tableX + (tableW * 0.3), curY + 28);
-  ctx.fillText('المعنى باللغة العربية', tableX + (tableW * 0.75), curY + 28);
+  ctx.direction = 'rtl';
+  ctx.fillText('\u200Fالمعنى باللغة العربية', tableX + (tableW * 0.75), curY + 28);
 
   curY += 44;
   lesson.vocab.forEach((item, i) => {
@@ -726,45 +732,24 @@ function createInfographicDataUrl(lesson) {
     ctx.fillStyle = '#1d4ed8';
     ctx.font = 'bold 20px Poppins, sans-serif';
     ctx.textAlign = 'center';
+    ctx.direction = 'ltr';
     ctx.fillText(item.en, tableX + (tableW * 0.3), curY + 30);
 
     ctx.fillStyle = '#1e293b';
     ctx.font = '19px Cairo, sans-serif';
-    ctx.fillText(item.ar, tableX + (tableW * 0.75), curY + 30);
+    ctx.direction = 'rtl';
+    ctx.fillText('\u200F' + item.ar, tableX + (tableW * 0.75), curY + 30);
 
     curY += 46;
   });
 
-  // 10. صندوق "احذر الخطأ الشائع" (Common Mistake Box)
-  curY += 30;
-  const alertBoxX = 70;
-  const alertBoxW = 790;
-  const alertBoxH = 110;
-
-  ctx.fillStyle = '#fef2f2';
-  ctx.fillRect(alertBoxX, curY, alertBoxW, alertBoxH);
-  ctx.strokeStyle = '#f87171';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([8, 5]);
-  ctx.strokeRect(alertBoxX, curY, alertBoxW, alertBoxH);
-  ctx.setLineDash([]);
-
-  ctx.fillStyle = '#dc2626';
-  ctx.font = 'bold 21px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('⚠️ انتبه! أشهر خطأ شائع يقع فيه الطلاب (Common Mistake):', alertBoxX + alertBoxW - 20, curY + 34);
-
-  ctx.fillStyle = '#991b1b';
-  ctx.font = 'bold 19px Cairo, sans-serif';
-  ctx.fillText('❌ الخطأ: استخدام تعبيرات مترجمة ترجمة حرفية خاطئة.', alertBoxX + alertBoxW - 35, curY + 68);
-  ctx.fillStyle = '#15803d';
-  ctx.fillText('✔️ الصواب: التحدث بالقوالب الجاهزة كما ينطقها المتحدث الأصلي.', alertBoxX + alertBoxW - 35, curY + 96);
-
-  // 11. توقيع النهاية المطلوب نصاً: "مع تحيات الأستاذ/ عادل طاهر ✍️"
-  ctx.fillStyle = '#1e3a8a';
-  ctx.font = 'bold 23px Cairo, sans-serif';
+  // 10. توقيع الأستاذ عادل طاهر في نهاية الكشكول بدون حشو
+  curY += 50;
+  ctx.direction = 'rtl';
   ctx.textAlign = 'center';
-  ctx.fillText('مع تحيات الأستاذ/ عادل طاهر ✍️', 512, 1490);
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'bold 25px Cairo, sans-serif';
+  ctx.fillText('\u200Fمع تحيات الأستاذ/ عادل طاهر ✍️', 460, curY);
 
   return canvas.toDataURL('image/png');
 }
@@ -787,14 +772,16 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 }
 
 function wrapTextRight(ctx, text, x, y, maxWidth, lineHeight) {
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
   const words = text.split(' ');
   let line = '';
   for (let n = 0; n < words.length; n++) {
-    const testLine = line + words[n] + ' ';
+    const testLine = line + (line ? ' ' : '') + words[n];
     const metrics = ctx.measureText(testLine);
     if (metrics.width > maxWidth && n > 0) {
       ctx.fillText(line, x, y);
-      line = words[n] + ' ';
+      line = words[n];
       y += lineHeight;
     } else {
       line = testLine;
