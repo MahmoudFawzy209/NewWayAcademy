@@ -577,115 +577,232 @@ async function getInfographicFromDB(lessonId) {
   }
 }
 
-// توليد إنفوجراف تعليمي فائق الجودة يشبه تصاميم ChatGPT والإنفوجراف الاحترافي
+// توليد إنفوجراف تعليمي فائق الجودة يحاكي كشكول مدرسي مسطر مكتوب بخط اليد (مثل تصاميم ChatGPT)
 function createInfographicDataUrl(lesson) {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
-  canvas.height = 1550;
+  canvas.height = 1650;
   const ctx = canvas.getContext('2d');
 
-  // الخلفية الداكنة المتدرجة
-  const grad = ctx.createLinearGradient(0, 0, 0, 1550);
-  grad.addColorStop(0, '#090d16');
-  grad.addColorStop(0.4, '#0f172a');
-  grad.addColorStop(1, '#060911');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1200, 1550);
+  // 1. خلفية المكتب الخشبية الدافئة المحيطة بالكشكول
+  ctx.fillStyle = '#1e2638';
+  ctx.fillRect(0, 0, 1200, 1650);
 
-  // إطار تزييني ذهبي وسماوي
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(30, 30, 1140, 1490);
+  // 2. ظل الورقة وظهور الورقة الثانية أسفلها لإعطاء عمق الكشكول
+  ctx.fillStyle = '#e2d9c8';
+  ctx.fillRect(105, 55, 1010, 1545);
 
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(45, 45, 1110, 1460);
+  // ورقة الكشكول الأساسية (لون أبيض عاجي مريح للعين)
+  const pageX = 100;
+  const pageY = 50;
+  const pageW = 1010;
+  const pageH = 1540;
 
-  // ترويسة الأكاديمية
-  ctx.fillStyle = '#f59e0b';
-  ctx.font = 'bold 36px Cairo, sans-serif';
+  ctx.fillStyle = '#fdfbf7';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+  ctx.shadowBlur = 25;
+  ctx.shadowOffsetX = 8;
+  ctx.shadowOffsetY = 12;
+  ctx.fillRect(pageX, pageY, pageW, pageH);
+  ctx.shadowColor = 'transparent'; // إيقاف الظل
+
+  // 3. رسم أسطر الكشكول الزرقاء الأفقية على كامل الصفحة
+  ctx.strokeStyle = 'rgba(147, 197, 253, 0.45)'; // أزرق سماوي خفيف مسطر
+  ctx.lineWidth = 1.5;
+  const lineSpacing = 38;
+  for (let y = pageY + 160; y < pageY + pageH - 80; y += lineSpacing) {
+    ctx.beginPath();
+    ctx.moveTo(pageX + 40, y);
+    ctx.lineTo(pageX + pageW - 40, y);
+    ctx.stroke();
+  }
+
+  // 4. خط الهامش الرأسي الأحمر للكشكول المدرسي (RTL Margin)
+  ctx.strokeStyle = 'rgba(248, 113, 113, 0.65)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(pageX + pageW - 90, pageY + 30);
+  ctx.lineTo(pageX + pageW - 90, pageY + pageH - 30);
+  ctx.stroke();
+
+  // 5. حلقات سلك التجليد المعدني على الحافة اليسرى للكشكول (Spiral Binding)
+  const holeX = pageX + 25;
+  for (let hy = pageY + 70; hy < pageY + pageH - 70; hy += 75) {
+    // ثقب الورقة الداكن
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(holeX, hy, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // حلقة السلك المعدنية ذات اللمعة الفضية
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(holeX - 18, hy, 28, 11, -0.2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(holeX - 18, hy - 2, 26, 9, -0.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 6. ترويسة الكشكول بخط اليد وقلم الحبر
+  // ختم وشعار الأكاديمية أعلى الصفحة
+  ctx.fillStyle = '#1e3a8a'; // أزرق حبر جاف أنيق
+  ctx.font = 'bold 32px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('عادل طاهر | New Way Academy 🇬🇧', pageX + pageW - 120, pageY + 75);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '20px Cairo, sans-serif';
+  ctx.fillText('دفتر تلخيص الإنجليزية - كشكول المذاكرة الذكي', pageX + pageW - 120, pageY + 110);
+
+  // تاريخ وتوقيع في زاوية الورقة
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 18px Cairo, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('التاريخ: ' + new Date().toLocaleDateString('ar-EG'), pageX + 70, pageY + 75);
+  ctx.fillText('الصفحة: 01', pageX + 70, pageY + 105);
+
+  // 7. عنوان الدرس مع تظليل الماركر الأصفر الفسفوري الواقعي
+  const titleY = pageY + 195;
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.85)'; // أصفر ماركر فسفوري
+  ctx.fillRect(pageX + 70, titleY - 38, pageW - 180, 50);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 34px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('عادل طاهر | New Way Academy', 600, 110);
+  ctx.fillText(lesson.title, pageX + (pageW / 2) - 20, titleY);
 
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '22px Cairo, sans-serif';
-  ctx.fillText('✨ إنفوجراف وملخص الدرس التعليمي الشامل ✨', 600, 160);
+  // 8. ورقة ملاحظات لاصقة (Post-it Note) صفراء للقاعدة الذهبية (مع شريط لاصق)
+  const postItX = pageX + 80;
+  const postItY = titleY + 35;
+  const postItW = pageW - 200;
+  const postItH = 160;
 
-  // خط فاصل
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(180, 190);
-  ctx.lineTo(1020, 190);
-  ctx.stroke();
+  // ظل ورقة الـ Post-it
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+  ctx.fillRect(postItX + 6, postItY + 6, postItW, postItH);
 
-  // عنوان الدرس
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 38px Cairo, sans-serif';
-  wrapText(ctx, lesson.title, 600, 255, 1020, 48);
+  // جسم الورقة الصفراء المائلة قليلاً
+  ctx.fillStyle = '#fef9c3';
+  ctx.fillRect(postItX, postItY, postItW, postItH);
 
-  // قسم القواعد والملاحظات الذهبية
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 32px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('📌 أهم القواعد والملاحظات الذهبية:', 1080, 410);
+  // الشريط اللاصق الشفاف أعلى الورقة
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.fillRect(postItX + (postItW / 2) - 60, postItY - 12, 120, 26);
 
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = '26px Cairo, sans-serif';
-  let curY = 470;
-  lesson.notes.forEach((note, idx) => {
-    const noteText = `${idx + 1}. ${note}`;
-    wrapTextRight(ctx, noteText, 1080, curY, 960, 40);
-    curY += 95;
-  });
-
-  // فاصل ديكوري
-  curY += 20;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-  ctx.beginPath();
-  ctx.moveTo(100, curY);
-  ctx.lineTo(1100, curY);
-  ctx.stroke();
-
-  // قسم الكلمات والمصطلحات
-  curY += 60;
-  ctx.fillStyle = '#10b981';
-  ctx.font = 'bold 32px Cairo, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('📖 أهم الكلمات والتعبيرات في الفيديو (Vocabulary):', 1080, curY);
-
-  curY += 60;
-  // رسم جدول الكلمات
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
-  ctx.fillRect(100, curY, 1000, 55);
-  ctx.fillStyle = '#f59e0b';
+  // محتوى القاعدة الذهبية داخل الورقة اللاصقة
+  ctx.fillStyle = '#b45309';
   ctx.font = 'bold 24px Cairo, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('English Term', 350, curY + 36);
-  ctx.fillText('المعنى باللغة العربية', 850, curY + 36);
+  ctx.textAlign = 'right';
+  ctx.fillText('📌 القاعدة والسر الذهبي لهذا الدرس (Golden Rule):', postItX + postItW - 25, postItY + 40);
 
-  curY += 55;
-  lesson.vocab.forEach((v, i) => {
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(15, 23, 42, 0.7)' : 'rgba(30, 41, 59, 0.5)';
-    ctx.fillRect(100, curY, 1000, 60);
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 22px Cairo, sans-serif';
+  wrapTextRight(ctx, lesson.desc, postItX + postItW - 25, postItY + 80, postItW - 50, 32);
 
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 24px Cairo, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(v.en, 350, curY + 40);
+  // 9. قسم الملاحظات والقواعد بحبر القلم الجاف الأزرق
+  let curY = postItY + postItH + 45;
+  ctx.fillStyle = '#1d4ed8'; // أزرق حبر جاف
+  ctx.font = 'bold 26px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('✍️ شرح النقاط الأساسية (مكتوب بخط اليد):', pageX + pageW - 120, curY);
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '24px Cairo, sans-serif';
-    ctx.fillText(v.ar, 850, curY + 40);
+  curY += 40;
+  ctx.fillStyle = '#1e293b';
+  ctx.font = '22px Cairo, sans-serif';
+  lesson.notes.forEach((note, idx) => {
+    // رسم نقطة كروية مرسومة باليد
+    ctx.fillStyle = '#3b82f6';
+    ctx.beginPath();
+    ctx.arc(pageX + pageW - 125, curY - 7, 5, 0, Math.PI * 2);
+    ctx.fill();
 
-    curY += 60;
+    ctx.fillStyle = '#0f172a';
+    wrapTextRight(ctx, note, pageX + pageW - 145, curY, pageW - 260, 36);
+    curY += 68;
   });
 
-  // التذييل السفلي
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 22px Cairo, sans-serif';
+  // 10. جدول الكلمات والمفردات بتصميم مرسوم باليد
+  curY += 15;
+  ctx.fillStyle = '#047857'; // أخضر حبر للأمثلة والكلمات
+  ctx.font = 'bold 26px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('📖 جدول الكلمات والتعبيرات الهامة (Vocabulary):', pageX + pageW - 120, curY);
+
+  curY += 35;
+  const tableX = pageX + 70;
+  const tableW = pageW - 180;
+  
+  // ترويسة الجدول بقلم التمييز
+  ctx.fillStyle = '#dcfce7';
+  ctx.fillRect(tableX, curY, tableW, 46);
+  ctx.strokeStyle = '#86efac';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(tableX, curY, tableW, 46);
+
+  ctx.fillStyle = '#166534';
+  ctx.font = 'bold 21px Cairo, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('قناة عادل طاهر - تعلم اللغة الإنجليزية | New Way Academy على يوتيوب', 600, 1470);
+  ctx.fillText('English Expression', tableX + (tableW * 0.3), curY + 30);
+  ctx.fillText('المعنى باللغة العربية', tableX + (tableW * 0.75), curY + 30);
+
+  curY += 46;
+  lesson.vocab.forEach((item, i) => {
+    ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f8fafc';
+    ctx.fillRect(tableX, curY, tableW, 48);
+
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(tableX, curY, tableW, 48);
+
+    // المصطلح الإنجليزي
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = 'bold 21px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(item.en, tableX + (tableW * 0.3), curY + 32);
+
+    // المعنى العربي
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '20px Cairo, sans-serif';
+    ctx.fillText(item.ar, tableX + (tableW * 0.75), curY + 32);
+
+    curY += 48;
+  });
+
+  // 11. صندوق "تنبيه وخطأ شائع" (Common Mistake Box) بإطار وردي/أحمر
+  curY += 30;
+  const alertBoxX = pageX + 70;
+  const alertBoxW = pageW - 180;
+  const alertBoxH = 110;
+
+  ctx.fillStyle = '#fef2f2';
+  ctx.fillRect(alertBoxX, curY, alertBoxW, alertBoxH);
+  ctx.strokeStyle = '#f87171';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 5]); // خط متقطع يحاكي الرسم اليدوي
+  ctx.strokeRect(alertBoxX, curY, alertBoxW, alertBoxH);
+  ctx.setLineDash([]); // إعادة الخط المتصل
+
+  ctx.fillStyle = '#dc2626';
+  ctx.font = 'bold 22px Cairo, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('⚠️ انتبه! أشهر خطأ يقع فيه الطلاب (Common Mistake):', alertBoxX + alertBoxW - 20, curY + 35);
+
+  ctx.fillStyle = '#991b1b';
+  ctx.font = 'bold 20px Cairo, sans-serif';
+  ctx.fillText('❌ Don\'t say: I have visited London yesterday.', alertBoxX + alertBoxW - 40, curY + 70);
+  ctx.fillStyle = '#15803d';
+  ctx.fillText('✔️ Say: I visited London yesterday. (استخدم الماضي البسيط مع Yesterday)', alertBoxX + alertBoxW - 40, curY + 98);
+
+  // 12. تذييل الكشكول وتوقيع الأستاذ بخط اليد
+  ctx.fillStyle = '#1e3a8a';
+  ctx.font = 'bold 20px Cairo, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('مع تحيات: أ. عادل طاهر - قناة New Way Academy على يوتيوب ✍️', pageX + (pageW / 2), pageY + pageH - 30);
 
   return canvas.toDataURL('image/png');
 }
