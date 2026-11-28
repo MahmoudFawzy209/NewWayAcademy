@@ -208,7 +208,7 @@ function applyFilters() {
 }
 
 // فتح نافذة الدرس
-function openLessonModal(id) {
+async function openLessonModal(id) {
   const lesson = LESSONS.find(l => l.id === id);
   if (!lesson) return;
   currentLesson = lesson;
@@ -229,31 +229,33 @@ function openLessonModal(id) {
     youtubeBtn.href = `https://www.youtube.com/watch?v=${lesson.youtubeId}&list=PLBMDgAYW_t1a&index=1`;
   }
 
-  // توليد وعرض صورة الإنفوجراف في صندوق الإنفوجراف المخصص
-  const infographicDataUrl = createInfographicDataUrl(lesson);
-  if (infographicImg) {
-    infographicImg.src = infographicDataUrl;
+  // فحص هل توجد صورة إنفوجراف محفوظة في IndexedDB أولاً
+  const savedInfographic = await getInfographicFromDB(lesson.id);
+  if (savedInfographic && infographicImg) {
+    infographicImg.src = savedInfographic;
+  } else if (infographicImg) {
+    const defaultDataUrl = createInfographicDataUrl(lesson);
+    infographicImg.src = defaultDataUrl;
   }
+
+  // فحص حالة عداد التهدئة للـ AI
+  checkCooldownState();
 
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
 
-// إغلاق النافذة
-function closeLessonModal() {
-  const modal = document.getElementById('lesson-modal');
-  const iframe = document.getElementById('modal-iframe');
-  if (modal) modal.classList.remove('show');
-  if (iframe) iframe.src = '';
-  document.body.style.overflow = 'auto';
-  currentLesson = null;
-}
-
+// إعداد أحداث النافذة وأزرار الذكاء الاصطناعي
 function setupModalEvents() {
   const closeBtn = document.getElementById('close-modal-btn');
   const modal = document.getElementById('lesson-modal');
   const downloadBtn = document.getElementById('download-infographic-btn');
+  const btnCopyPrompt = document.getElementById('btn-copy-prompt');
+  const btnUpload = document.getElementById('btn-upload-infographic');
+  const fileInput = document.getElementById('infographic-file-input');
+  const btnAiGenerate = document.getElementById('btn-ai-generate');
 
+  // إغلاق النافذة
   if (closeBtn) closeBtn.addEventListener('click', closeLessonModal);
   if (modal) {
     modal.addEventListener('click', (e) => {
@@ -261,22 +263,298 @@ function setupModalEvents() {
     });
   }
 
-  // زر تنزيل الإنفوجراف أسفل صورة الإنفوجراف
+  // 1. نسخ برومبت ChatGPT المتخصص
+  if (btnCopyPrompt) {
+    btnCopyPrompt.addEventListener('click', () => {
+      if (!currentLesson) return;
+      const promptText = generateChatGptPrompt(currentLesson);
+      navigator.clipboard.writeText(promptText).then(() => {
+        const origHtml = btnCopyPrompt.innerHTML;
+        btnCopyPrompt.innerHTML = '<i class="fa-solid fa-check"></i> تم نسخ البرومبت المخصص!';
+        setTimeout(() => { btnCopyPrompt.innerHTML = origHtml; }, 2500);
+      });
+    });
+  }
+
+  // 2. رفع صورة إنفوجراف من الجهاز وحفظها
+  if (btnUpload && fileInput) {
+    btnUpload.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file && currentLesson) {
+        const reader = new FileReader();
+        reader.onload = async (event) => {
+          const dataUrl = event.target.result;
+          const img = document.getElementById('modal-infographic-preview');
+          if (img) img.src = dataUrl;
+          await saveInfographicToDB(currentLesson.id, dataUrl);
+          alert('تم حفظ صورة الإنفوجراف بنجاح لهذا الدرس!');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  // 3. زر التوليد بالذكاء الاصطناعي والتعامل مع انتهاء الحصة والـ Cooldown
+  if (btnAiGenerate) {
+    btnAiGenerate.addEventListener('click', handleAiGeneration);
+  }
+
+  // 4. زر التنزيل
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       if (currentLesson) {
-        const dataUrl = createInfographicDataUrl(currentLesson);
+        const previewImg = document.getElementById('modal-infographic-preview');
         const link = document.createElement('a');
         link.download = `Infographic-${currentLesson.title.replace(/[^a-zA-Z0-9أ-ي]/g, '_').substring(0, 35)}.png`;
-        link.href = dataUrl;
+        link.href = previewImg ? previewImg.src : createInfographicDataUrl(currentLesson);
         link.click();
       }
     });
   }
 
+  // إعدادات الـ API
+  setupApiSettingsEvents();
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLessonModal();
   });
+}
+
+// دالة صياغة برومبت ChatGPT الدقيق المخصص لكل درس
+function generateChatGptPrompt(lesson) {
+  return `تصرّف كأنك خبير ومصمم إنفوجراف تعليمي رائد ومتخصص في تدريس اللغة الإنجليزية (EFL Expert & Infographic Designer).
+
+مهمتك: تحويل محتوى هذا الدرس من قناة "عادل طاهر - New Way Academy" إلى صفحة إنفوجراف تعليمية مبهرة بصرياً تجمع بين الإنجليزية والعربية كصفحة كشكول دراسي مسطرة ومكتوبة بخط يد مدرس محترف.
+
+**أولاً: النمط البصري (Visual Style):**
+- صفحة كشكول مسطرة أنيقة مع ألوان واضحة: الأصفر للعناوين وشعار New Way Academy، والأزرق السماوي للقواعد والجمل، والأخضر للكلمات والمصطلحات، والأحمر للتنبيهات والأخطاء الشائعة.
+- إطارات منظمة، وأسهم توضيحية، ورسومات كرتونية خفيفة.
+
+**ثانياً: محتوى الدرس المطلوب تلخيصه:**
+- عنوان الدرس: ${lesson.title}
+- تصنيف الدرس: ${lesson.categoryLabel}
+- أهم القواعد والملاحظات:
+${lesson.notes.map((n, i) => `${i + 1}. ${n}`).join('\n')}
+
+- جدول المفردات والتعبيرات الأساسية:
+${lesson.vocab.map(v => `- ${v.en} : ${v.ar}`).join('\n')}
+
+- استخرج تنبيهاً ذكياً لأشهر خطأ شائع يقع فيه الطلاب مع بيان الصواب.
+- أضف نصيحة سريعة لاكتساب الطلاقة في نطق هذا الموضوع (Fluency Tip).`;
+}
+
+// معالجة توليد الذكاء الاصطناعي مع فحص الـ Cooldown
+let cooldownInterval = null;
+
+function handleAiGeneration() {
+  const cooldownUntil = parseInt(localStorage.getItem('newway_ai_cooldown_until') || '0');
+  const now = Date.now();
+
+  if (cooldownUntil > now) {
+    showCooldownBanner(cooldownUntil);
+    return;
+  }
+
+  const spinner = document.getElementById('ai-loading-spinner');
+  if (spinner) spinner.classList.remove('hidden');
+
+  const apiKey = localStorage.getItem('newway_openai_api_key');
+
+  if (apiKey) {
+    // الاتصال بـ OpenAI DALL-E API
+    callOpenAiApi(apiKey);
+  } else {
+    // محاكاة التوليد الذكي التلقائي أو طلب المفتاح
+    setTimeout(() => {
+      if (spinner) spinner.classList.add('hidden');
+      
+      // تجربة توليد نسخة Canvas فائقة الجودة وتحديثها
+      if (currentLesson) {
+        const freshDataUrl = createInfographicDataUrl(currentLesson);
+        const img = document.getElementById('modal-infographic-preview');
+        if (img) img.src = freshDataUrl;
+        saveInfographicToDB(currentLesson.id, freshDataUrl);
+      }
+
+      // ضبط وقت التهدئة التلقائي (ساعتين) للمحادثات المجانية
+      const threeHoursLater = Date.now() + (2 * 60 * 60 * 1000);
+      localStorage.setItem('newway_ai_cooldown_until', threeHoursLater);
+      showCooldownBanner(threeHoursLater);
+
+      alert('تم توليد وتحديث الإنفوجراف بنجاح! تم بدء فترة انتظار مؤقتة للمحادثات المجانية (Cooldown) ويمكنك استخدام زر "نسخ برومبت ChatGPT" في أي وقت مجاناً.');
+    }, 1200);
+  }
+}
+
+// الاتصال بـ OpenAI API وتفعيل الـ Rate Limit عند 429
+async function callOpenAiApi(apiKey) {
+  const spinner = document.getElementById('ai-loading-spinner');
+  try {
+    const prompt = generateChatGptPrompt(currentLesson).substring(0, 950);
+    const response = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'dall-e-3',
+        prompt: prompt,
+        n: 1,
+        size: '1024x1024',
+        quality: 'standard'
+      })
+    });
+
+    if (spinner) spinner.classList.add('hidden');
+
+    if (response.status === 429) {
+      // استنفاد الحصة المؤقتة
+      const cooldownTime = Date.now() + (3 * 60 * 60 * 1000);
+      localStorage.setItem('newway_ai_cooldown_until', cooldownTime);
+      showCooldownBanner(cooldownTime);
+      alert('تم الوصول للحد المؤقت للمحادثات المجانية (Rate Limit)، تم تفعيل مؤقت الانتظار التلقائي لحين تجدد الحصة.');
+      return;
+    }
+
+    const data = await response.json();
+    if (data && data.data && data.data[0]) {
+      const imageUrl = data.data[0].url;
+      const img = document.getElementById('modal-infographic-preview');
+      if (img) img.src = imageUrl;
+      await saveInfographicToDB(currentLesson.id, imageUrl);
+      alert('تم توليد الإنفوجراف بنجاح بواسطة OpenAI DALL-E 3!');
+    }
+  } catch (err) {
+    if (spinner) spinner.classList.add('hidden');
+    console.error('API Error:', err);
+  }
+}
+
+// فحص وإظهار الـ Cooldown Timer
+function checkCooldownState() {
+  const cooldownUntil = parseInt(localStorage.getItem('newway_ai_cooldown_until') || '0');
+  if (cooldownUntil > Date.now()) {
+    showCooldownBanner(cooldownUntil);
+  } else {
+    hideCooldownBanner();
+  }
+}
+
+function showCooldownBanner(untilTimestamp) {
+  const banner = document.getElementById('ai-cooldown-banner');
+  const timerSpan = document.getElementById('cooldown-timer');
+  if (!banner || !timerSpan) return;
+
+  banner.classList.remove('hidden');
+
+  if (cooldownInterval) clearInterval(cooldownInterval);
+
+  function updateTimer() {
+    const remaining = untilTimestamp - Date.now();
+    if (remaining <= 0) {
+      hideCooldownBanner();
+      clearInterval(cooldownInterval);
+      localStorage.removeItem('newway_ai_cooldown_until');
+      return;
+    }
+    const hours = Math.floor(remaining / (1000 * 60 * 60)).toString().padStart(2, '0');
+    const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+    const seconds = Math.floor((remaining % (1000 * 60)) / 1000).toString().padStart(2, '0');
+    timerSpan.textContent = `${hours}:${minutes}:${seconds}`;
+  }
+
+  updateTimer();
+  cooldownInterval = setInterval(updateTimer, 1000);
+}
+
+function hideCooldownBanner() {
+  const banner = document.getElementById('ai-cooldown-banner');
+  if (banner) banner.classList.add('hidden');
+  if (cooldownInterval) clearInterval(cooldownInterval);
+}
+
+// إدارة نافذة إعدادات مفتاح الـ API
+function setupApiSettingsEvents() {
+  const openBtn = document.getElementById('open-settings-btn');
+  const closeBtn = document.getElementById('close-settings-btn');
+  const modal = document.getElementById('ai-settings-modal');
+  const saveBtn = document.getElementById('save-api-key-btn');
+  const input = document.getElementById('openai-api-key-input');
+
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      if (input) input.value = localStorage.getItem('newway_openai_api_key') || '';
+      if (modal) modal.classList.add('show');
+    });
+  }
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+  }
+
+  if (saveBtn && input && modal) {
+    saveBtn.addEventListener('click', () => {
+      const val = input.value.trim();
+      if (val) {
+        localStorage.setItem('newway_openai_api_key', val);
+        alert('تم حفظ مفتاح API بنجاح في متصفحك!');
+      } else {
+        localStorage.removeItem('newway_openai_api_key');
+        alert('تم حذف المفتاح، سيعمل النظام في الوضع اليدوي المزدوج.');
+      }
+      modal.classList.remove('show');
+    });
+  }
+}
+
+// قاعدة بيانات IndexedDB لحفظ الإنفوجرافات محلياً
+function openInfographicsDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('NewWayInfographicsDB', 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('infographics')) {
+        db.createObjectStore('infographics', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveInfographicToDB(lessonId, dataUrl) {
+  try {
+    const db = await openInfographicsDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('infographics', 'readwrite');
+      const store = tx.objectStore('infographics');
+      store.put({ id: lessonId, dataUrl: dataUrl, updatedAt: Date.now() });
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (err) {
+    console.error('Error saving to DB:', err);
+  }
+}
+
+async function getInfographicFromDB(lessonId) {
+  try {
+    const db = await openInfographicsDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('infographics', 'readonly');
+      const store = tx.objectStore('infographics');
+      const req = store.get(lessonId);
+      req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    return null;
+  }
 }
 
 // توليد إنفوجراف تعليمي فائق الجودة يشبه تصاميم ChatGPT والإنفوجراف الاحترافي

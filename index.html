@@ -138,9 +138,39 @@
           <div class="modal-infographic-column">
             <div class="infographic-showcase-box">
               <div class="infographic-box-header">
-                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b;"></i> إنفوجراف وملخص الدرس الذكي</h3>
+                <div class="infographic-title-wrap">
+                  <i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b;"></i>
+                  <h3>إنفوجراف وملخص الدرس الذكي</h3>
+                </div>
+                <!-- أزرار التحكم والذكاء الاصطناعي المزدوجة -->
+                <div class="infographic-actions-toolbar">
+                  <button type="button" id="btn-ai-generate" class="tool-btn ai-btn" title="توليد الإنفوجراف عبر الذكاء الاصطناعي مباشرة">
+                    <i class="fa-solid fa-bolt"></i> توليد بالـ AI
+                  </button>
+                  <button type="button" id="btn-copy-prompt" class="tool-btn prompt-btn" title="نسخ برومبت جاهز لاستخدامه مجاناً في ChatGPT">
+                    <i class="fa-regular fa-copy"></i> نسخ برومبت ChatGPT
+                  </button>
+                  <button type="button" id="btn-upload-infographic" class="tool-btn upload-btn" title="رفع صورة إنفوجراف من جهازك لهذه الحلقة">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة
+                  </button>
+                  <input type="file" id="infographic-file-input" accept="image/*" style="display: none;">
+                </div>
               </div>
+
+              <!-- عداد التهدئة التنازلي عند استنفاد الحصة المؤقتة -->
+              <div id="ai-cooldown-banner" class="cooldown-banner hidden">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <div class="cooldown-text">
+                  <strong>تم الوصول للحد المؤقت للمحادثات المجانية</strong>
+                  <p>تتجدد الحصة تلقائياً خلال: <span id="cooldown-timer">02:45:00</span> (يمكنك استخدام زر "نسخ برومبت ChatGPT" مجاناً الآن)</p>
+                </div>
+              </div>
+
               <div class="infographic-img-container">
+                <div id="ai-loading-spinner" class="ai-loading-overlay hidden">
+                  <div class="spinner"></div>
+                  <p>جاري توليد الإنفوجراف التعليمي عبر الذكاء الاصطناعي...</p>
+                </div>
                 <img id="modal-infographic-preview" src="" alt="إنفوجراف وملخص الدرس" class="infographic-live-img">
               </div>
               
@@ -157,10 +187,37 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <p>© 2026 جميع الحقوق محفوظة لـ <strong>أكاديمية نيو واي | New Way Academy</strong> - إشراف الأستاذ <strong>عادل طاهر</strong>.</p>
+      <button type="button" id="open-settings-btn" class="footer-settings-btn" title="إعدادات مفتاح الذكاء الاصطناعي">
+        <i class="fa-solid fa-gear"></i> إعدادات API الذكاء الاصطناعي
+      </button>
     </div>
   </footer>
+
+  <!-- نافذة إعدادات مفتاح الذكاء الاصطناعي -->
+  <div id="ai-settings-modal" class="modal">
+    <div class="modal-content" style="max-width: 520px; max-height: auto;">
+      <div class="modal-header">
+        <h3 style="color: #fff; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-key" style="color: #f59e0b;"></i> إعدادات مفتاح الذكاء الاصطناعي (API)
+        </h3>
+        <button type="button" id="close-settings-btn" class="modal-back-btn">&times;</button>
+      </div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 18px;">
+        <div>
+          <label style="display: block; margin-bottom: 8px; font-weight: 700; color: #cbd5e1; font-size: 0.95rem;">مفتاح OpenAI / ChatGPT API Key:</label>
+          <input type="password" id="openai-api-key-input" class="search-input" style="border-radius: 8px; padding: 12px; width: 100%;" placeholder="sk-proj-...">
+          <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px; line-height: 1.5;">
+            يُحفظ المفتاح محلياً على جهازك في المتصفح، لتوليد الإنفوجراف بضغطة زر مباشرة. إذا لم يتوفر مفتاح يمكنك استخدام زر "نسخ برومبت ChatGPT" مجاناً في أي وقت.
+          </p>
+        </div>
+        <button type="button" id="save-api-key-btn" class="infographic-download-cta" style="padding: 12px; margin-top: 0; font-size: 1rem;">
+          <i class="fa-solid fa-floppy-disk"></i> حفظ المفتاح
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
