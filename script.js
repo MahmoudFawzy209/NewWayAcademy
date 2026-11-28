@@ -250,20 +250,23 @@ async function openLessonModal(id) {
     youtubeBtn.href = `https://www.youtube.com/watch?v=${lesson.youtubeId}&list=PLBMDgAYW_t1a&index=1`;
   }
 
-  // فحص هل توجد صورة إنفوجراف محفوظة في IndexedDB أولاً
-  const savedInfographic = await getInfographicFromDB(lesson.id);
-  if (savedInfographic && infographicImg) {
-    infographicImg.src = savedInfographic;
-  } else if (infographicImg) {
-    const defaultDataUrl = createInfographicDataUrl(lesson);
-    infographicImg.src = defaultDataUrl;
+  // فتح النافذة فوراً دون أي تأخير
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  // رسم إنفوجراف الكشكول المسطر الجديد فوراً
+  if (infographicImg) {
+    infographicImg.src = createInfographicDataUrl(lesson);
   }
 
   // فحص حالة عداد التهدئة للـ AI
   checkCooldownState();
 
-  modal.classList.add('show');
-  document.body.style.overflow = 'hidden';
+  // فحص هل توجد صورة إنفوجراف مخصصة تم رفعها ومحفوظة في IndexedDB
+  const savedInfographic = await getInfographicFromDB(lesson.id);
+  if (savedInfographic && infographicImg) {
+    infographicImg.src = savedInfographic;
+  }
 }
 
 // إغلاق النافذة وتنظيف الرابط
