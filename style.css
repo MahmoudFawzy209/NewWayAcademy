@@ -28,7 +28,7 @@
 html {
   overflow-x: hidden;
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   box-sizing: border-box;
 }
 
@@ -40,24 +40,23 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   line-height: 1.6;
   position: relative;
 }
 
 .bg-glow-layer {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 800px;
+  max-height: 100vh;
   overflow: hidden;
   background: 
-    radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.20) 0%, transparent 50%),
-    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.18) 0%, transparent 55%),
-    radial-gradient(circle at 75% 75%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.12) 0%, transparent 50%);
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(37, 99, 235, 0.10) 45%, transparent 70%),
+    radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 40%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1050,36 +1049,66 @@ body {
 @media (max-width: 900px) {
   .container {
     padding: 0 14px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
   }
   .header-inner {
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .brand-wrapper {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 8px;
   }
   .brand-avatar {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .brand-texts {
+    min-width: 0;
   }
   .brand-texts h1 {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-texts p {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
   .header-socials {
-    gap: 6px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .social-link {
-    width: 32px;
-    height: 32px;
-    font-size: 0.85rem;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
   }
   .theme-toggle-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 0.85rem;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
     margin-left: 2px;
   }
+  /* هالة متوهجة خفيفة أعلى الصفحة لا تنزل عند التمرير */
+  .bg-glow-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 65%);
+  }
   .hero-section {
-    padding: 30px 0 20px;
+    padding: 28px 0 20px;
     overflow: hidden;
   }
   /* إخفاء الهالة الخارجية الكبيرة على الهواتف لمنع التسريب الأزرق */
@@ -1098,18 +1127,19 @@ body {
     text-align: center;
   }
   .hero-title {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     line-height: 1.35;
     margin-bottom: 12px;
   }
   .hero-title-top {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     line-height: 1.4;
     margin-bottom: 4px;
   }
   .hero-title-brand {
-    font-size: 1.65rem;
+    font-size: clamp(1.4rem, 6vw, 1.65rem);
     padding: 2px 0 6px;
+    word-break: break-word;
   }
   .hero-desc {
     font-size: 0.88rem;
@@ -1135,23 +1165,41 @@ body {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
   .filters-bar {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     width: 100%;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .filters-bar::-webkit-scrollbar {
-    display: none;
+    max-width: 100%;
+    padding-bottom: 0;
+    overflow: visible;
   }
   .filter-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 16px;
     flex-shrink: 0;
   }
   .search-box-wrapper {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .lessons-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 100%;
+    gap: 16px;
+    margin-bottom: 35px;
+  }
+  .lesson-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
   .modal-grid {
     grid-template-columns: 1fr;
@@ -1311,7 +1359,7 @@ body.light-theme .theme-toggle-btn {
 
 body.light-theme .bg-glow-layer {
   background: 
-    radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
-    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 55%);
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.08) 0%, transparent 40%);
 }
