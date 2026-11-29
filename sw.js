@@ -1,10 +1,12 @@
-const CACHE_NAME = 'new-way-v11';
+const CACHE_NAME = 'new-way-v12';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
   './manifest.json',
+  './robots.txt',
+  './sitemap.xml',
   './assets/adel_avatar.png',
   './assets/favicon.png',
   './assets/icon-192.png',
