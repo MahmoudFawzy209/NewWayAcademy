@@ -462,8 +462,7 @@ const filterBtns = document.querySelectorAll('.filter-btn');
 const searchInput = document.getElementById('search-input');
 const loadMoreContainer = document.getElementById('load-more-container');
 const loadMoreBtn = document.getElementById('load-more-lessons-btn');
-const sectionStatusTitle = document.getElementById('section-status-title');
-const sectionStatusDesc = document.getElementById('section-status-desc');
+const backNavWrapper = document.getElementById('back-nav-wrapper');
 const backToPlaylistsBtn = document.getElementById('back-to-playlists-btn');
 
 // عناصر المشغل (Modal)
@@ -484,10 +483,8 @@ const closeAdminBtn = document.getElementById('close-admin-btn');
 const adminVideoUrl = document.getElementById('admin-video-url');
 const adminVideoTitle = document.getElementById('admin-video-title');
 const adminVideoCategory = document.getElementById('admin-video-category');
-const adminVideoDuration = document.getElementById('admin-video-duration');
 const adminVideoDesc = document.getElementById('admin-video-desc');
 const adminSubmitBtn = document.getElementById('admin-submit-btn');
-const adminExportBtn = document.getElementById('admin-export-btn');
 const adminThumbPreviewBox = document.getElementById('admin-thumb-preview-box');
 const adminThumbImg = document.getElementById('admin-thumb-img');
 const adminPreviewId = document.getElementById('admin-preview-id');
@@ -591,13 +588,11 @@ function renderPlaylists(playlistsToRender) {
             <span>استعراض دروس السلسلة</span>
           </button>
           ${firstVideo ? `
-            <button type="button" class="btn-play-first" data-video-id="${firstVideo.id}" title="تشغيل الدرس الأول">
-              <i class="fa-solid fa-play"></i> تشغيل
+            <button type="button" class="btn-play-first" data-video-id="${firstVideo.id}" title="تشغيل أول فيديو من القائمة">
+              <i class="fa-solid fa-circle-play"></i>
+              <span>تشغيل الفيديو</span>
             </button>
           ` : ''}
-          <a href="${pl.playlistUrl}" target="_blank" rel="noopener" class="btn-playlist-yt" title="فتح قائمة التشغيل بالكامل على يوتيوب">
-            <i class="fa-brands fa-youtube"></i> يوتيوب ↗
-          </a>
         </div>
       </div>
     `;
@@ -640,9 +635,7 @@ function openPlaylistLessons(pl) {
   const allLessons = getAllLessons();
   const playlistLessons = allLessons.filter(l => l.playlistId === pl.id || l.category === pl.category);
 
-  sectionStatusTitle.innerHTML = `<i class="fa-solid fa-folder-open"></i> دروس قائمة: ${pl.title} (${playlistLessons.length} دروس)`;
-  sectionStatusDesc.textContent = pl.desc;
-  backToPlaylistsBtn.classList.remove('hidden');
+  if (backNavWrapper) backNavWrapper.classList.remove('hidden');
 
   renderLessons(playlistLessons);
 
@@ -717,9 +710,7 @@ function updateMainView() {
 
   if (currentCategory === 'all') {
     currentActivePlaylistId = null;
-    sectionStatusTitle.innerHTML = `<i class="fa-solid fa-list-check"></i> قوائم التشغيل الرئيسية في القناة (${DEFAULT_PLAYLISTS.length} سلسلة)`;
-    sectionStatusDesc.textContent = 'تصفح السلاسل التعليمية المنظمة كقوائم تشغيل، أو اختر قسماً متخصصاً من الأعلى لعرض فيديوهاته المنفردة';
-    backToPlaylistsBtn.classList.add('hidden');
+    if (backNavWrapper) backNavWrapper.classList.add('hidden');
 
     let filteredPlaylists = DEFAULT_PLAYLISTS;
     if (currentSearchQuery) {
@@ -733,8 +724,7 @@ function updateMainView() {
         const matchingVideos = allLessons.filter(l => 
           l.title.toLowerCase().includes(q) || (l.desc && l.desc.toLowerCase().includes(q))
         );
-        sectionStatusTitle.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> نتائج البحث عن: "${currentSearchQuery}" (${matchingVideos.length} فيديو)`;
-        sectionStatusDesc.textContent = 'الفيديوهات المطابقة لكلمة البحث في مختلف قوائم التشغيل';
+        if (backNavWrapper) backNavWrapper.classList.remove('hidden');
         renderLessons(matchingVideos);
         return;
       }
@@ -757,9 +747,7 @@ function updateMainView() {
       );
     }
 
-    sectionStatusTitle.innerHTML = `<i class="fa-solid fa-film"></i> الفيديوهات المنتقاة: قسم ${catName} (${categoryLessons.length} فيديو)`;
-    sectionStatusDesc.textContent = `يشمل الفيديوهات المختارة من مختلف سلاسل وقوائم التشغيل الخاصة بـ ${catName}`;
-    backToPlaylistsBtn.classList.remove('hidden');
+    if (backNavWrapper) backNavWrapper.classList.remove('hidden');
 
     renderLessons(categoryLessons);
   }
@@ -896,7 +884,6 @@ adminSubmitBtn.addEventListener('click', () => {
   const urlVal = adminVideoUrl.value.trim();
   const titleVal = adminVideoTitle.value.trim();
   const selectedPlId = adminVideoCategory.value;
-  const durationVal = adminVideoDuration.value.trim() || 'فيديو';
   const descVal = adminVideoDesc.value.trim();
 
   const id = extractYouTubeId(urlVal);
@@ -924,7 +911,7 @@ adminSubmitBtn.addEventListener('click', () => {
     category: catVal,
     categoryLabel: catLabel,
     youtubeId: id,
-    duration: durationVal,
+    duration: 'فيديو',
     desc: descVal || 'درس جديد ومميز من الأستاذ عادل طاهر تم نشره على قناة New Way Academy.',
     dateAdded: new Date().toISOString().split('T')[0]
   };
@@ -935,7 +922,6 @@ adminSubmitBtn.addEventListener('click', () => {
 
   adminVideoUrl.value = '';
   adminVideoTitle.value = '';
-  adminVideoDuration.value = '';
   adminVideoDesc.value = '';
   adminThumbPreviewBox.classList.add('hidden');
 
@@ -943,17 +929,6 @@ adminSubmitBtn.addEventListener('click', () => {
   updateMainView();
 
   alert(`🎉 رائع يا مستر عادل! تم ربط وحفظ الفيديو "${titleVal}" بنجاح ضمن قائمة "${pl ? pl.title : ''}"، وأصبح متاحاً للطلاب في الموقع الآن!`);
-});
-
-// زر نسخ بيانات JSON كاملة
-adminExportBtn.addEventListener('click', () => {
-  const all = getAllLessons();
-  const jsonStr = JSON.stringify(all, null, 2);
-  navigator.clipboard.writeText(jsonStr).then(() => {
-    alert('تم نسخ كود بيانات الفيديوهات (JSON) بالكامل إلى الحافظة!');
-  }).catch(() => {
-    prompt('انسخ كود الـ JSON من المربع التالي:', jsonStr);
-  });
 });
 
 // =========================================================

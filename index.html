@@ -48,7 +48,7 @@
 
   <!-- الخطوط والأيقونات -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 
   <!-- بيانات المخطط الهيكلي المحسنة لخوارزميات جوجل وإعلاناتها (Schema.org JSON-LD) -->
   <script type="application/ld+json">
@@ -200,13 +200,9 @@
       </div>
     </section>
 
-    <!-- رأس حالة العرض (عنوان ديناميكي يبين ما إذا كنا في قوائم التشغيل أم في قسم منتقى) -->
-    <div id="section-status-header" class="section-status-header">
-      <div class="status-texts">
-        <h3 id="section-status-title"><i class="fa-solid fa-list-check"></i> قوائم التشغيل الرئيسية في القناة</h3>
-        <p id="section-status-desc">تصفح السلاسل التعليمية المنظمة كقوائم تشغيل، أو اختر قسماً محدداً من الأعلى لعرض فيديوهاته</p>
-      </div>
-      <button type="button" id="back-to-playlists-btn" class="back-pill-btn hidden">
+    <!-- زر العودة لكافة قوائم التشغيل (يظهر فقط عند تصفح قسم فرعي) -->
+    <div id="back-nav-wrapper" class="back-nav-wrapper hidden" style="margin-bottom: 20px;">
+      <button type="button" id="back-to-playlists-btn" class="back-pill-btn">
         <i class="fa-solid fa-arrow-right"></i> العودة لكافة قوائم التشغيل
       </button>
     </div>
@@ -276,11 +272,6 @@
       </div>
 
       <div class="admin-form-body">
-        <div class="admin-notice-box">
-          <i class="fa-solid fa-circle-info"></i>
-          <span>الصق رابط الفيديو من يوتيوب، وحدد قائمة التشغيل المناسبة، ثم اضغط "حفظ وربط الفيديو" ليظهر فوراً في الموقع!</span>
-        </div>
-
         <form id="admin-video-form" onsubmit="return false;">
           <div class="form-group">
             <label for="admin-video-url">رابط فيديو اليوتيوب أو المعرّف (YouTube URL / ID): <span class="required">*</span></label>
@@ -288,7 +279,6 @@
               <i class="fa-brands fa-youtube input-icon"></i>
               <input type="text" id="admin-video-url" class="admin-input" placeholder="مثال: https://www.youtube.com/watch?v=MM70RtCh-dk أو https://youtu.be/..." required>
             </div>
-            <small class="field-hint">يدعم كافة صيغ الروابط العادية ومقاطع الـ Shorts ومعرّفات الفيديو مباشرة.</small>
           </div>
 
           <!-- معاينة صورة الفيديو المصغرة فور لصق الرابط -->
@@ -305,21 +295,11 @@
             <input type="text" id="admin-video-title" class="admin-input" placeholder="مثال: 12- شرح قاعدة Used to بالتفصيل مع الأمثلة" required>
           </div>
 
-          <div class="form-row-grid">
-            <div class="form-group">
-              <label for="admin-video-category">قائمة التشغيل / التصنيف: <span class="required">*</span></label>
-              <select id="admin-video-category" class="admin-select">
-                <option value="grammar">كورس القواعد الشامل (قواعد مبسطة)</option>
-                <option value="pronunciation">أسرار النطق والمحادثة اليومية (نطق ومحادثة)</option>
-                <option value="slang">الإنجليزية من السينما والأفلام (مصطلحات وعامية)</option>
-                <option value="vocabulary">الفروق اللغوية والمفردات الدقيقة (مفردات وفروق)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="admin-video-duration">مدة الفيديو التقريبية (اختياري):</label>
-              <input type="text" id="admin-video-duration" class="admin-input" placeholder="مثال: 10:45">
-            </div>
+          <div class="form-group">
+            <label for="admin-video-category">قائمة التشغيل التابع لها هذا الفيديو: <span class="required">*</span></label>
+            <select id="admin-video-category" class="admin-select">
+              <!-- يتم ملؤها تلقائياً بكافة الـ 19 قائمة تشغيل بواسطة script.js -->
+            </select>
           </div>
 
           <div class="form-group">
@@ -328,11 +308,8 @@
           </div>
 
           <div class="admin-actions-bar">
-            <button type="button" id="admin-submit-btn" class="btn-primary-admin">
+            <button type="button" id="admin-submit-btn" class="btn-primary-admin" style="width: 100%;">
               <i class="fa-solid fa-floppy-disk"></i> حفظ وربط الفيديو بالموقع فوراً
-            </button>
-            <button type="button" id="admin-export-btn" class="btn-secondary-admin" title="تصدير كود JSON لملف script.js">
-              <i class="fa-solid fa-code"></i> نسخ بيانات الفيديوهات (JSON)
             </button>
           </div>
         </form>
@@ -364,6 +341,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
