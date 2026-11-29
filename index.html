@@ -48,7 +48,7 @@
 
   <!-- الخطوط والأيقونات -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 
   <!-- بيانات المخطط الهيكلي المحسنة لخوارزميات جوجل وإعلاناتها (Schema.org JSON-LD) -->
   <script type="application/ld+json">
@@ -297,9 +297,55 @@
 
           <div class="form-group">
             <label for="admin-video-category">قائمة التشغيل التابع لها هذا الفيديو: <span class="required">*</span></label>
-            <select id="admin-video-category" class="admin-select">
-              <!-- يتم ملؤها تلقائياً بكافة الـ 19 قائمة تشغيل بواسطة script.js -->
-            </select>
+            <div class="select-with-add-wrapper">
+              <select id="admin-video-category" class="admin-select">
+                <!-- يتم ملؤها تلقائياً بكافة القوائم بواسطة script.js -->
+              </select>
+              <button type="button" id="toggle-add-playlist-btn" class="btn-toggle-add-playlist" title="إنشاء وإضافة قائمة تشغيل جديدة للقناة">
+                <i class="fa-solid fa-folder-plus"></i> إضافة قائمة جديدة
+              </button>
+            </div>
+
+            <!-- نموذج سريع لإنشاء قائمة تشغيل جديدة في الموقع -->
+            <div id="new-playlist-drawer" class="new-playlist-drawer hidden">
+              <div class="drawer-header">
+                <span><i class="fa-solid fa-folder-plus" style="color: var(--primary);"></i> إنشاء قائمة تشغيل جديدة في الموقع</span>
+                <button type="button" id="close-playlist-drawer-btn" class="btn-drawer-close" title="إلغاء">&times;</button>
+              </div>
+              <div class="drawer-body">
+                <div class="drawer-field">
+                  <label for="new-pl-title">عنوان قائمة التشغيل الجديدة: <span class="required">*</span></label>
+                  <input type="text" id="new-pl-title" class="admin-input" placeholder="مثال: سلسلة شرح قواعد الأزمنة">
+                </div>
+                <div class="drawer-field">
+                  <label for="new-pl-url">رابط قائمة التشغيل من يوتيوب (أو المعرّف): <span class="required">*</span></label>
+                  <input type="text" id="new-pl-url" class="admin-input" placeholder="مثال: https://www.youtube.com/playlist?list=PL... أو معرّف القائمة">
+                </div>
+                <div class="drawer-row-two">
+                  <div class="drawer-field">
+                    <label for="new-pl-category">القسم العام للقائمة: <span class="required">*</span></label>
+                    <select id="new-pl-category" class="admin-select">
+                      <option value="grammar">قواعد ودورات شاملة</option>
+                      <option value="pronunciation">نطق ومحادثة</option>
+                      <option value="slang">أفلام ومصطلحات دارجة</option>
+                      <option value="vocabulary">مفردات وقصص</option>
+                      <option value="shorts">مقاطع شورتس سريعة</option>
+                    </select>
+                  </div>
+                  <div class="drawer-field">
+                    <label for="new-pl-video-count">عدد الفيديوهات التقريبي:</label>
+                    <input type="text" id="new-pl-video-count" class="admin-input" placeholder="مثال: 10 فيديوهات">
+                  </div>
+                </div>
+                <div class="drawer-field">
+                  <label for="new-pl-desc">وصف ملخص للسلسلة (اختياري):</label>
+                  <input type="text" id="new-pl-desc" class="admin-input" placeholder="شرح مبسط ومميز لجميع أزمنة وقواعد اللغة...">
+                </div>
+                <button type="button" id="save-new-playlist-btn" class="btn-save-new-playlist">
+                  <i class="fa-solid fa-check"></i> حفظ القائمة وإدراجها فوراً
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="form-group">
@@ -313,14 +359,6 @@
             </button>
           </div>
         </form>
-
-        <!-- قائمة الفيديوهات المضافة يدوياً محلياً مع خيار الحذف -->
-        <div class="admin-custom-list-section">
-          <h4>الفيديوهات المضافة حديثاً بواسطة الإدارة: (<span id="admin-custom-count">0</span>)</h4>
-          <div id="admin-custom-list" class="admin-custom-list">
-            <!-- يمتلئ ديناميكياً -->
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -341,6 +379,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

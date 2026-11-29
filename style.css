@@ -1258,79 +1258,151 @@ body {
   background: linear-gradient(135deg, #0369a1, #0284c7);
 }
 
-/* قائمة الفيديوهات المضافة يدوياً */
-.admin-custom-list-section {
-  margin-top: 20px;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-
-.admin-custom-list-section h4 {
-  font-size: 0.95rem;
-  color: #cbd5e1;
-  margin-bottom: 12px;
-}
-
-.admin-custom-list {
+/* صف اختيار قائمة التشغيل مع زر إضافة قائمة جديدة */
+.select-with-add-wrapper {
   display: flex;
-  flex-direction: column;
   gap: 10px;
-  max-height: 220px;
-  overflow-y: auto;
+  align-items: center;
 }
 
-.custom-video-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: rgba(18, 26, 44, 0.7);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-}
-
-.custom-video-item-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.select-with-add-wrapper .admin-select {
+  flex: 1;
   min-width: 0;
 }
 
-.custom-video-thumb {
-  width: 50px;
-  height: 32px;
-  border-radius: 4px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.custom-video-title {
-  font-size: 0.85rem;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.btn-delete-custom-video {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+.btn-toggle-add-playlist {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1.5px dashed var(--primary);
+  color: var(--primary);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
   transition: var(--transition);
   flex-shrink: 0;
 }
 
-.btn-delete-custom-video:hover {
-  background: #ef4444;
+.btn-toggle-add-playlist:hover {
+  background: var(--primary);
+  color: #040812;
+  border-style: solid;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+}
+
+body.light-theme .btn-toggle-add-playlist {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+body.light-theme .btn-toggle-add-playlist:hover {
+  background: #0284c7;
   color: #ffffff;
+}
+
+/* صندوق إنشاء قائمة تشغيل جديدة داخل لوحة التحكم */
+.new-playlist-drawer {
+  margin-top: 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+body.light-theme .new-playlist-drawer {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.new-playlist-drawer.hidden {
+  display: none !important;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.btn-drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+  transition: var(--transition);
+}
+
+.btn-drawer-close:hover {
+  color: #ef4444;
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.drawer-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .drawer-row-two {
+    grid-template-columns: 1fr;
+  }
+  .select-with-add-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.btn-save-new-playlist {
+  margin-top: 6px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-save-new-playlist:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
 }
 
 /* =========================================================

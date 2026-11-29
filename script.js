@@ -453,6 +453,7 @@ function getAllLessons() {
 let currentCategory = 'all';
 let currentSearchQuery = '';
 let showAllLessonsInView = false;
+let showAllPlaylistsInView = false;
 let currentPlayingLesson = null;
 let currentActivePlaylistId = null;
 
@@ -488,8 +489,17 @@ const adminSubmitBtn = document.getElementById('admin-submit-btn');
 const adminThumbPreviewBox = document.getElementById('admin-thumb-preview-box');
 const adminThumbImg = document.getElementById('admin-thumb-img');
 const adminPreviewId = document.getElementById('admin-preview-id');
-const adminCustomList = document.getElementById('admin-custom-list');
-const adminCustomCount = document.getElementById('admin-custom-count');
+
+// عناصر إنشاء قائمة تشغيل جديدة داخل لوحة الأدمن
+const toggleAddPlaylistBtn = document.getElementById('toggle-add-playlist-btn');
+const newPlaylistDrawer = document.getElementById('new-playlist-drawer');
+const closePlaylistDrawerBtn = document.getElementById('close-playlist-drawer-btn');
+const newPlTitle = document.getElementById('new-pl-title');
+const newPlUrl = document.getElementById('new-pl-url');
+const newPlCategory = document.getElementById('new-pl-category');
+const newPlVideoCount = document.getElementById('new-pl-video-count');
+const newPlDesc = document.getElementById('new-pl-desc');
+const saveNewPlaylistBtn = document.getElementById('save-new-playlist-btn');
 
 // زر تبديل الوضع الليلي / النهاري
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
@@ -513,16 +523,44 @@ function getYouTubeThumb(youtubeId) {
   return `https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`;
 }
 
-// ملء قائمة الاختيار في لوحة الأدمن بكافة قوائم التشغيل الحقيقية
+// استرجاع وحفظ قوائم التشغيل المخصصة التي يضيفها مستر عادل
+function getStoredCustomPlaylists() {
+  try {
+    const raw = localStorage.getItem('newway_custom_playlists');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomPlaylists(list) {
+  try {
+    localStorage.setItem('newway_custom_playlists', JSON.stringify(list));
+  } catch (e) {
+    console.error('Error saving custom playlists', e);
+  }
+}
+
+function getAllPlaylists() {
+  const custom = getStoredCustomPlaylists();
+  return [...DEFAULT_PLAYLISTS, ...custom];
+}
+
+// ملء قائمة الاختيار في لوحة الأدمن بكافة قوائم التشغيل (الأساسية + المضافة حديثاً)
 function populateAdminCategorySelect() {
   if (!adminVideoCategory) return;
+  const currentVal = adminVideoCategory.value;
   adminVideoCategory.innerHTML = '';
-  DEFAULT_PLAYLISTS.forEach(pl => {
+  const allPls = getAllPlaylists();
+  allPls.forEach(pl => {
     const opt = document.createElement('option');
     opt.value = pl.id;
-    opt.textContent = `${pl.title} (${pl.channelVideoCount} فيديوهات)`;
+    opt.textContent = `${pl.title} (${pl.channelVideoCount || 1} فيديوهات)`;
     adminVideoCategory.appendChild(opt);
   });
+  if (currentVal && allPls.some(p => p.id === currentVal)) {
+    adminVideoCategory.value = currentVal;
+  }
 }
 
 // =========================================================
@@ -545,7 +583,6 @@ function getFirstVideoOfPlaylist(plId, defaultCoverId) {
 // عرض قوائم التشغيل (Playlists) عندما يكون التبويب في "الكل (All)"
 function renderPlaylists(playlistsToRender) {
   lessonsGrid.innerHTML = '';
-  loadMoreContainer.style.display = 'none';
 
   if (playlistsToRender.length === 0) {
     lessonsGrid.innerHTML = `
@@ -554,10 +591,15 @@ function renderPlaylists(playlistsToRender) {
         <p style="font-size: 1.1rem; font-weight: 700;">لا توجد قوائم تشغيل مطابقة لبحثك</p>
       </div>
     `;
+    loadMoreContainer.style.display = 'none';
     return;
   }
 
-  playlistsToRender.forEach(pl => {
+  // عرض أول 3 قوائم تشغيل فقط افتراضياً، وسهم يشير لأسفل لعرض باقي السلاسل
+  const limit = showAllPlaylistsInView ? playlistsToRender.length : 3;
+  const visiblePlaylists = playlistsToRender.slice(0, limit);
+
+  visiblePlaylists.forEach(pl => {
     const firstVideo = getFirstVideoOfPlaylist(pl.id, pl.coverYoutubeId);
     const coverId = firstVideo ? firstVideo.youtubeId : pl.coverYoutubeId;
     const thumbUrl = getYouTubeThumb(coverId);
@@ -619,6 +661,14 @@ function renderPlaylists(playlistsToRender) {
 
     lessonsGrid.appendChild(card);
   });
+
+  // التحكم بظهور زر وسهم مشاهدة باقي قوائم التشغيل
+  if (playlistsToRender.length > limit && !showAllPlaylistsInView) {
+    loadMoreContainer.style.display = 'flex';
+    loadMoreBtn.querySelector('span').textContent = `استعراض باقي قوائم التشغيل والسلاسل (${playlistsToRender.length} سلسلة).. اضغط هنا`;
+  } else {
+    loadMoreContainer.style.display = 'none';
+  }
 }
 
 // فتح دروس قائمة محددة
@@ -626,6 +676,7 @@ function openPlaylistLessons(pl) {
   currentActivePlaylistId = pl.id;
   currentCategory = pl.category;
   showAllLessonsInView = true;
+  showAllPlaylistsInView = false;
 
   // تنشيط زر التبويب المناسب
   filterBtns.forEach(btn => {
@@ -707,15 +758,16 @@ function renderLessons(lessonsToRender) {
 // تحديث الواجهة الرئيسية بناء على الحالة الحالية
 function updateMainView() {
   const allLessons = getAllLessons();
+  const allPlaylists = getAllPlaylists();
 
   if (currentCategory === 'all') {
     currentActivePlaylistId = null;
     if (backNavWrapper) backNavWrapper.classList.add('hidden');
 
-    let filteredPlaylists = DEFAULT_PLAYLISTS;
+    let filteredPlaylists = allPlaylists;
     if (currentSearchQuery) {
       const q = currentSearchQuery.toLowerCase();
-      filteredPlaylists = DEFAULT_PLAYLISTS.filter(p => 
+      filteredPlaylists = allPlaylists.filter(p => 
         p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
       );
 
@@ -734,7 +786,7 @@ function updateMainView() {
 
   } else {
     // تصفح قسم منتقى (قواعد، نطق، أفلام وعامية، مفردات، شورتس)
-    let categoryPlaylists = DEFAULT_PLAYLISTS.filter(p => p.category === currentCategory);
+    let categoryPlaylists = allPlaylists.filter(p => p.category === currentCategory);
     let categoryLessons = allLessons.filter(l => l.category === currentCategory);
 
     const catBtn = document.querySelector(`.filter-btn[data-category="${currentCategory}"]`);
@@ -758,6 +810,7 @@ function switchCategory(cat) {
   currentCategory = cat;
   currentActivePlaylistId = null;
   showAllLessonsInView = false;
+  showAllPlaylistsInView = false;
 
   filterBtns.forEach(btn => {
     const isAct = btn.dataset.category === cat;
@@ -811,7 +864,6 @@ function closeVideoModal() {
 // =========================================================
 function openAdminModal() {
   populateAdminCategorySelect();
-  renderAdminCustomList();
   adminModal.classList.add('show');
   document.body.style.overflow = 'hidden';
   adminVideoUrl.focus();
@@ -820,49 +872,6 @@ function openAdminModal() {
 function closeAdminModal() {
   adminModal.classList.remove('show');
   document.body.style.overflow = '';
-}
-
-function renderAdminCustomList() {
-  const custom = getStoredCustomLessons();
-  adminCustomCount.textContent = custom.length;
-  adminCustomList.innerHTML = '';
-
-  if (custom.length === 0) {
-    adminCustomList.innerHTML = `
-      <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 12px;">
-        لم تقم بإضافة فيديوهات يدوية بعد. كل فيديو تحفظه هنا سيظهر فوراً في هذه القائمة وفي الموقع!
-      </p>
-    `;
-    return;
-  }
-
-  custom.forEach((item, index) => {
-    const div = document.createElement('div');
-    div.className = 'custom-video-item';
-    div.innerHTML = `
-      <div class="custom-video-item-info">
-        <img src="${getYouTubeThumb(item.youtubeId)}" alt="${item.title}" class="custom-video-thumb">
-        <div style="min-width: 0;">
-          <h5 class="custom-video-title">${item.title}</h5>
-          <small style="color: var(--primary); font-size: 0.75rem;">${item.categoryLabel} • ${item.duration || 'فيديو'}</small>
-        </div>
-      </div>
-      <button type="button" class="btn-delete-custom-video" data-index="${index}" title="حذف هذا الفيديو">
-        <i class="fa-solid fa-trash-can"></i>
-      </button>
-    `;
-
-    div.querySelector('.btn-delete-custom-video').addEventListener('click', () => {
-      if (confirm(`هل أنت متأكد من حذف الفيديو "${item.title}" من الموقع؟`)) {
-        custom.splice(index, 1);
-        saveCustomLessons(custom);
-        renderAdminCustomList();
-        updateMainView();
-      }
-    });
-
-    adminCustomList.appendChild(div);
-  });
 }
 
 // فحص رابط اليوتيوب وعرض المعاينة تلقائياً
@@ -900,7 +909,8 @@ adminSubmitBtn.addEventListener('click', () => {
     return;
   }
 
-  const pl = DEFAULT_PLAYLISTS.find(p => p.id === selectedPlId);
+  const allPls = getAllPlaylists();
+  const pl = allPls.find(p => p.id === selectedPlId);
   const catVal = pl ? pl.category : 'grammar';
   const catLabel = pl ? pl.categoryLabel : 'قواعد ودورات شاملة';
 
@@ -925,7 +935,6 @@ adminSubmitBtn.addEventListener('click', () => {
   adminVideoDesc.value = '';
   adminThumbPreviewBox.classList.add('hidden');
 
-  renderAdminCustomList();
   updateMainView();
 
   alert(`🎉 رائع يا مستر عادل! تم ربط وحفظ الفيديو "${titleVal}" بنجاح ضمن قائمة "${pl ? pl.title : ''}"، وأصبح متاحاً للطلاب في الموقع الآن!`);
@@ -953,11 +962,94 @@ document.addEventListener('DOMContentLoaded', () => {
     switchCategory('all');
   });
 
-  // زر مشاهدة باقي الدروس
+  // زر مشاهدة باقي الدروس أو السلاسل
   loadMoreBtn.addEventListener('click', () => {
-    showAllLessonsInView = true;
-    updateMainView();
+    if (currentCategory === 'all') {
+      showAllPlaylistsInView = true;
+      updateMainView();
+    } else {
+      showAllLessonsInView = true;
+      updateMainView();
+    }
   });
+
+  // زر فتح/إغلاق نموذج إضافة قائمة تشغيل جديدة
+  if (toggleAddPlaylistBtn && newPlaylistDrawer) {
+    toggleAddPlaylistBtn.addEventListener('click', () => {
+      newPlaylistDrawer.classList.toggle('hidden');
+      if (!newPlaylistDrawer.classList.contains('hidden') && newPlTitle) {
+        newPlTitle.focus();
+      }
+    });
+  }
+
+  if (closePlaylistDrawerBtn && newPlaylistDrawer) {
+    closePlaylistDrawerBtn.addEventListener('click', () => {
+      newPlaylistDrawer.classList.add('hidden');
+    });
+  }
+
+  // حفظ وإدراج قائمة تشغيل جديدة داخل الموقع
+  if (saveNewPlaylistBtn) {
+    saveNewPlaylistBtn.addEventListener('click', () => {
+      const titleVal = newPlTitle ? newPlTitle.value.trim() : '';
+      const rawUrl = newPlUrl ? newPlUrl.value.trim() : '';
+      const catVal = newPlCategory ? newPlCategory.value : 'grammar';
+      const catLabel = newPlCategory ? newPlCategory.options[newPlCategory.selectedIndex].text : 'قواعد ودورات شاملة';
+      const countVal = newPlVideoCount ? newPlVideoCount.value.trim() : '';
+      const descVal = newPlDesc ? newPlDesc.value.trim() : '';
+
+      if (!titleVal) {
+        alert('يرجى كتابة عنوان قائمة التشغيل الجديدة أولاً!');
+        if (newPlTitle) newPlTitle.focus();
+        return;
+      }
+
+      let plId = null;
+      if (rawUrl) {
+        const match = rawUrl.match(/[?&]list=([^#&?]+)/);
+        if (match) {
+          plId = match[1];
+        } else if (rawUrl.startsWith('PL')) {
+          plId = rawUrl;
+        }
+      }
+      if (!plId) {
+        plId = 'PL_CUSTOM_' + Date.now();
+      }
+
+      const currentVideoId = extractYouTubeId(adminVideoUrl.value);
+      const coverId = currentVideoId || '5Epky3Lrc6o';
+
+      const newPl = {
+        id: plId,
+        title: titleVal,
+        category: catVal,
+        categoryLabel: catLabel,
+        channelVideoCount: parseInt(countVal) || 1,
+        badge: countVal ? `${countVal} فيديوهات` : 'سلسلة جديدة',
+        desc: descVal || 'سلسلة تعليمية جديدة ومميزة من الأستاذ عادل طاهر على قناة New Way Academy.',
+        coverYoutubeId: coverId,
+        playlistUrl: rawUrl || `https://www.youtube.com/playlist?list=${plId}`
+      };
+
+      const customPls = getStoredCustomPlaylists();
+      customPls.push(newPl);
+      saveCustomPlaylists(customPls);
+
+      populateAdminCategorySelect();
+      adminVideoCategory.value = plId;
+
+      if (newPlTitle) newPlTitle.value = '';
+      if (newPlUrl) newPlUrl.value = '';
+      if (newPlVideoCount) newPlVideoCount.value = '';
+      if (newPlDesc) newPlDesc.value = '';
+      newPlaylistDrawer.classList.add('hidden');
+
+      updateMainView();
+      alert(`🎉 تم إنشاء قائمة التشغيل "${titleVal}" بنجاح وإضافتها للموقع وتحديدها تلقائياً!`);
+    });
+  }
 
   // إغلاق المشغل
   closeModalBtn.addEventListener('click', closeVideoModal);
